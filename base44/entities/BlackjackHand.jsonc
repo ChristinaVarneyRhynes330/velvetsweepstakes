@@ -1,0 +1,75 @@
+{
+  "name": "BlackjackHand",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string"
+    },
+    "deck": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "player_cards": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "dealer_cards": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "wager": {
+      "type": "number"
+    },
+    "doubled": {
+      "type": "boolean",
+      "default": false
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "resolved"
+      ],
+      "enumColors": [
+        "yellow",
+        "gray"
+      ]
+    },
+    "result": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "user_id",
+    "wager",
+    "status"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

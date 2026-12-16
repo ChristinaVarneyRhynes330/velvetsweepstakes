@@ -1,0 +1,83 @@
+{
+  "name": "LedgerEntry",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string"
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "daily_bonus",
+        "wager",
+        "win",
+        "adjustment"
+      ],
+      "enumColors": [
+        "green",
+        "gray",
+        "blue",
+        "purple"
+      ]
+    },
+    "game": {
+      "type": "string",
+      "enum": [
+        "slots",
+        "blackjack",
+        "roulette",
+        "system"
+      ],
+      "enumColors": [
+        "purple",
+        "blue",
+        "pink",
+        "gray"
+      ]
+    },
+    "amount": {
+      "type": "number"
+    },
+    "balance_after": {
+      "type": "number"
+    },
+    "note": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "user_id",
+    "kind",
+    "amount",
+    "balance_after"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "data.user_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

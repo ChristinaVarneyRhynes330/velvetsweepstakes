@@ -1,0 +1,110 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 158 26% 5%;
+    --foreground: 42 30% 93%;
+    --card: 158 22% 8%;
+    --card-foreground: 42 30% 93%;
+    --popover: 158 24% 7%;
+    --popover-foreground: 42 30% 93%;
+    --primary: 43 58% 62%;
+    --primary-foreground: 158 32% 8%;
+    --secondary: 158 18% 13%;
+    --secondary-foreground: 42 30% 93%;
+    --muted: 158 16% 12%;
+    --muted-foreground: 42 14% 62%;
+    --accent: 158 36% 20%;
+    --accent-foreground: 42 30% 93%;
+    --destructive: 355 58% 45%;
+    --destructive-foreground: 42 30% 96%;
+    --border: 42 18% 19%;
+    --input: 158 16% 16%;
+    --ring: 43 58% 62%;
+    --chart-1: 43 58% 62%;
+    --chart-2: 158 42% 42%;
+    --chart-3: 355 52% 52%;
+    --chart-4: 42 30% 78%;
+    --chart-5: 158 20% 30%;
+    --radius: 0.25rem;
+    --font-heading: "Cormorant Garamond", Georgia, serif;
+    --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+    --font-display: "Cormorant Garamond", Georgia, serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --sidebar-background: 158 24% 6%;
+    --sidebar-foreground: 42 30% 93%;
+    --sidebar-primary: 43 58% 62%;
+    --sidebar-primary-foreground: 158 32% 8%;
+    --sidebar-accent: 158 20% 12%;
+    --sidebar-accent-foreground: 42 30% 93%;
+    --sidebar-border: 42 18% 19%;
+    --sidebar-ring: 43 58% 62%;
+  }
+
+  .dark {
+    --background: 158 26% 5%;
+    --foreground: 42 30% 93%;
+    --card: 158 22% 8%;
+    --card-foreground: 42 30% 93%;
+    --popover: 158 24% 7%;
+    --popover-foreground: 42 30% 93%;
+    --primary: 43 58% 62%;
+    --primary-foreground: 158 32% 8%;
+    --secondary: 158 18% 13%;
+    --secondary-foreground: 42 30% 93%;
+    --muted: 158 16% 12%;
+    --muted-foreground: 42 14% 62%;
+    --accent: 158 36% 20%;
+    --accent-foreground: 42 30% 93%;
+    --destructive: 355 58% 45%;
+    --destructive-foreground: 42 30% 96%;
+    --border: 42 18% 19%;
+    --input: 158 16% 16%;
+    --ring: 43 58% 62%;
+    --chart-1: 43 58% 62%;
+    --chart-2: 158 42% 42%;
+    --chart-3: 355 52% 52%;
+    --chart-4: 42 30% 78%;
+    --chart-5: 158 20% 30%;
+    --sidebar-background: 158 24% 6%;
+    --sidebar-foreground: 42 30% 93%;
+    --sidebar-primary: 43 58% 62%;
+    --sidebar-primary-foreground: 158 32% 8%;
+    --sidebar-accent: 158 20% 12%;
+    --sidebar-accent-foreground: 42 30% 93%;
+    --sidebar-border: 42 18% 19%;
+    --sidebar-ring: 43 58% 62%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+
+  ::selection {
+    @apply bg-primary/25 text-foreground;
+  }
+}
+
+@layer components {
+  .label-caps {
+    @apply font-body text-[0.62rem] font-medium uppercase tracking-[0.3em] text-muted-foreground;
+  }
+
+  .rule-gold {
+    @apply h-px w-full bg-gradient-to-r from-transparent via-primary/40 to-transparent;
+  }
+}

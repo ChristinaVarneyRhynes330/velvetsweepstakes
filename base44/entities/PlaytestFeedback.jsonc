@@ -1,0 +1,56 @@
+{
+  "name": "PlaytestFeedback",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string"
+    },
+    "note": {
+      "type": "string"
+    },
+    "game": {
+      "type": "string",
+      "enum": [
+        "slots",
+        "blackjack",
+        "roulette",
+        "lobby"
+      ],
+      "enumColors": [
+        "purple",
+        "blue",
+        "pink",
+        "gray"
+      ]
+    },
+    "resolved": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "required": [
+    "note"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "name": "PlayerProfile",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string"
+    },
+    "display_name": {
+      "type": "string"
+    },
+    "gold_coins": {
+      "type": "number",
+      "default": 0
+    },
+    "lifetime_wagered": {
+      "type": "number",
+      "default": 0
+    },
+    "lifetime_won": {
+      "type": "number",
+      "default": 0
+    },
+    "rounds_played": {
+      "type": "number",
+      "default": 0
+    },
+    "last_bonus_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "bonus_streak": {
+      "type": "number",
+      "default": 0
+    }
+  },
+  "required": [
+    "user_id",
+    "gold_coins"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "data.user_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
