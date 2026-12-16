@@ -9,9 +9,10 @@
   "scripts": {
     "build": "vite build --config vite.config.mjs",
     "start": "npm run build && node ../independent/local.mjs serve",
-    "test": "node --test ../independent",
+    "test": "node --test \"../independent/*.test.mjs\"",
     "provision": "node ../independent/local.mjs provision",
-    "reset": "node ../independent/local.mjs reset"
+    "reset": "node ../independent/local.mjs reset",
+    "verify": "npm test && npm run build"
   },
   "dependencies": {
     "react": "^19.1.0",

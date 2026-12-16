@@ -32,3 +32,34 @@ test("loopback API enforces sessions, origin, role and player ownership",async t
  assert.equal((await post("/api/logout",{},cookie)).status,200);
  assert.equal((await get("/api/wallet",cookie)).status,401);
 });
+
+test("support and approval operations remain role scoped; recovery is read-only",async t=>{
+ const auth=openAuth(),store=openStore();
+ const password="local-fixture-password-123";
+ const a=auth.provision({username:"alice",password});
+ auth.provision({username:"bobby",password});
+ auth.provision({username:"operator",password,role:"operator"});
+ const server=createLocalApi({auth,store});
+ await new Promise((resolve,reject)=>{server.once("error",reject);server.listen(0,"127.0.0.1",resolve);});
+ t.after(async()=>{await new Promise(resolve=>server.close(resolve));auth.close();store.close();});
+ const base="http://127.0.0.1:"+server.address().port;
+ const post=(path,body,cookie="",headers={})=>fetch(base+path,{method:"POST",headers:{"Content-Type":"application/json",Origin:base,Cookie:cookie,...headers},body:JSON.stringify(body)});
+ const get=(path,cookie="")=>fetch(base+path,{headers:{Cookie:cookie}});
+ const login=async username=>(await post("/api/login",{username,password})).headers.get("set-cookie").split(";")[0];
+ const alice=await login("alice"),bob=await login("bobby"),op=await login("operator");
+ const created=await post("/api/support/create",{category:"feedback",subject:"Local test",message:"A synthetic support message"},alice);
+ assert.equal(created.status,201);
+ const {id}=await created.json();
+ assert.equal((await (await get("/api/support",bob)).json()).items.length,0);
+ assert.equal((await post("/api/support/reply",{caseId:id,message:"Unauthorized"},bob)).status,404);
+ assert.equal((await post("/api/support/reply",{caseId:id,message:"Cannot set status",status:"resolved"},alice)).status,400);
+ assert.equal((await post("/api/support/reply",{caseId:id,message:"Reviewed",status:"resolved"},op)).status,200);
+ assert.equal((await (await get("/api/support",alice)).json()).items[0].status,"resolved");
+ assert.equal((await get("/api/operator/summary",alice)).status,403);
+ assert.equal((await get("/api/operator/summary",op)).status,200);
+ assert.equal((await post("/api/controls/preferences",{minutes:15,optOut:true},alice)).status,200);
+ assert.equal((await (await get("/api/wallet",alice)).json()).controls.session_reminder_minutes,15);
+ assert.equal((await post("/api/receipt",{requestId:"nonexistent-receipt"},alice)).status,200);
+ assert.equal(store.balance(a.id),25000);
+ assert.equal((await post("/api/receipt",{requestId:"nonexistent-receipt"},bob,{"X-Aurum-Account":a.id})).status,409);
+});
