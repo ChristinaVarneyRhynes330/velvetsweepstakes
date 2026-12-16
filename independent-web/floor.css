@@ -1,0 +1,54 @@
+/* Aurum House — visual experience layer; no gameplay or financial behavior. */
+:root{--ah-gold:#d8b86f;--ah-ink:#07110f;--ah-line:rgba(216,184,111,.23);--ah-muted:#a7b4ac}
+.ah-shell{background:radial-gradient(ellipse at 18% 0%,#15352b 0,transparent 44%),#081210;min-height:100vh;color:#f3efe5}
+.ah-top{position:sticky;top:0;z-index:40;background:rgba(7,17,15,.96);backdrop-filter:blur(18px);border-bottom:1px solid var(--ah-line)}
+.ah-top-inner{max-width:1500px;margin:auto;display:flex;align-items:center;gap:22px;padding:16px 28px;flex-wrap:wrap}
+.ah-navigation{display:flex;gap:7px;align-items:center;flex:1;flex-wrap:wrap}
+.ah-nav{border:0;border-radius:6px;padding:10px 12px;color:#bdc9c0;font-size:12px;font-weight:600;white-space:nowrap;transition:background .18s,color .18s}
+.ah-nav:hover,.ah-nav[aria-current="page"]{color:var(--ah-gold);background:rgba(216,184,111,.09)}
+.ah-main{max-width:1500px;margin:auto;padding:24px 28px 64px}
+.ah-eyebrow{font-size:10px;letter-spacing:.21em;font-weight:650;color:#d6b979;text-transform:uppercase}
+.ah-hero{position:relative;min-height:440px;border:1px solid var(--ah-line);border-radius:18px;overflow:hidden;display:flex;align-items:center;padding:clamp(24px,5vw,72px);isolation:isolate;background:#102c24}
+.ah-hero-copy{position:relative;z-index:2;max-width:670px}
+.ah-hero-copy h1{font-family:var(--font-display);font-size:clamp(44px,6vw,90px);line-height:.94;font-weight:500;margin:20px 0;color:#f9f4e9;letter-spacing:-.035em;text-shadow:0 4px 32px #06100f}
+.ah-hero-copy h1 em{color:#e0c384;font-weight:400}
+.ah-hero-copy>p:not(.ah-eyebrow){font-size:15px;line-height:1.65;max-width:410px;color:#c9d3c7;margin-bottom:28px}
+.ah-hero-meta{margin-top:22px;display:flex;align-items:center;gap:8px;color:#c1cbbb;font-size:11px}
+.ah-gold{display:inline-flex;gap:12px;align-items:center;justify-content:center;background:linear-gradient(125deg,#f0d99a,#b98d43);color:#14251d;border:1px solid #f2d593;border-radius:7px;padding:13px 20px;font-weight:650;font-size:13px;box-shadow:0 8px 24px #0003}
+.ah-gold:hover{filter:brightness(1.07)}
+.ah-balance{position:absolute;bottom:24px;right:24px;z-index:3;background:rgba(5,21,17,.88);border:1px solid var(--ah-line);border-radius:12px;padding:19px 24px;backdrop-filter:blur(14px)}
+.ah-balance strong{display:block;font-size:32px;font-variant-numeric:tabular-nums;color:#fff6e3;margin:8px 0}.ah-balance>p:not(.ah-eyebrow){font-size:11px;color:var(--ah-muted)}
+.ah-balance button{display:flex;align-items:center;gap:12px;color:var(--ah-gold);font-size:12px;margin-top:12px}
+.ah-art{position:relative;overflow:hidden;isolation:isolate;min-height:172px;background:radial-gradient(ellipse at 64% 34%,#427d55,#0e3127 46%,#061410 85%)}
+.ah-art-blackjack{background:radial-gradient(ellipse at 70% 22%,#b58c4d,#46321e 48%,#130e0b 88%)}
+.ah-art-roulette{background:radial-gradient(ellipse at 65% 25%,#bd5964,#551e2c 45%,#170b15 85%)}
+.ah-art-fish{background:radial-gradient(ellipse at 65% 12%,#2595a0,#10496e 45%,#071c33 88%)}
+.ah-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2}
+.ah-art-shade{position:absolute;inset:0;z-index:3;background:linear-gradient(0deg,#07110fb3,transparent 45%)}
+.ah-art-symbol{position:absolute;z-index:1;top:50%;left:50%;transform:translate(-50%,-50%);font:clamp(75px,13vw,168px)/1 Georgia,serif;color:#f8de9c;text-shadow:0 0 34px #ebc87988,0 12px 25px #0008}
+.ah-orbit{position:absolute;left:50%;top:50%;width:60%;aspect-ratio:1;border:1px solid #f4da8e55;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 40px #ebc87920,inset 0 0 40px #ebc87915}
+.ah-orbit-inner{width:48%;border-style:dashed;transform:translate(-50%,-50%) rotate(30deg)}
+.ah-art-hero{position:absolute;inset:0;z-index:-1;min-height:100%}.ah-art-hero .ah-art-shade{background:linear-gradient(90deg,#081b15 0%,#081b15eb 28%,#081b1575 65%,#081b1510)}
+.ah-art-hero .ah-art-symbol,.ah-art-hero .ah-orbit{left:78%}.ah-art-hero .ah-art-symbol{font-size:clamp(120px,30vw,380px)}
+.ah-reef-fish{position:absolute;width:70px;height:70px;stroke:#ace4e7;opacity:.85}.ah-reef-fish.one{top:18%;left:15%}.ah-reef-fish.two{top:62%;left:55%;transform:scaleX(-1)}.ah-reef-fish.three{top:18%;right:12%;width:44px}
+.ah-library{margin:48px 0 28px;scroll-margin-top:125px}.ah-section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.ah-library h2{font:500 clamp(34px,4vw,50px)/1.05 var(--font-display);margin:9px 0 0}
+.ah-search{display:flex;align-items:center;gap:10px;background:#10231d;border:1px solid var(--ah-line);border-radius:8px;padding:10px 14px;color:#cfb77c}.ah-search input{background:transparent;outline:none;min-width:0;width:170px;color:#f2ede0;font-size:13px}
+.ah-filters{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0}.ah-filters button{display:flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid #d8b86f25;border-radius:7px;color:#acbcb2;font-size:13px}.ah-filters button.active{background:#d8b86f1a;color:#edce89;border-color:#d8b86f77}
+.ah-card-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.ah-game-card{text-align:left;overflow:hidden;border:1px solid var(--ah-line);border-radius:12px;background:linear-gradient(145deg,#152d25,#0b1b17);transition:transform .18s,border-color .18s;display:flex;flex-direction:column}.ah-game-card:hover{transform:translateY(-3px);border-color:#d8b86f99}
+.ah-card-body{padding:18px;flex:1;display:flex;flex-direction:column}.ah-card-body h3{font:500 27px/1.04 var(--font-display);margin:10px 0;color:#f5eedf}.ah-card-body>p:not(.ah-eyebrow){font-size:13px;color:#b7c4bb;line-height:1.5}.ah-card-open{display:flex;align-items:center;justify-content:space-between;color:var(--ah-gold);padding-top:18px;margin-top:auto;font-size:12px}
+.ah-note,.ah-empty{color:var(--ah-muted);font-size:12px;margin:16px 0;line-height:1.6}
+.ah-service-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:28px 0}.ah-service-grid button{display:flex;align-items:center;gap:12px;text-align:left;padding:18px;background:#10251e;border:1px solid var(--ah-line);border-radius:10px;color:#d9c18b;font-size:13px}.ah-service-grid button span{flex:1}
+.ah-room-header{position:relative;overflow:hidden;border-radius:14px;border:1px solid var(--ah-line);min-height:218px;margin-bottom:24px;isolation:isolate;display:flex;align-items:center;padding:28px}.ah-room-header>.ah-art{position:absolute;inset:0;z-index:-1}.ah-room-header .ah-art-shade{background:linear-gradient(90deg,#06100fed,#06100f9c 55%,transparent)}.ah-room-header .ah-art-symbol,.ah-room-header .ah-orbit{left:82%}.ah-room-copy h1{font:500 clamp(38px,5vw,64px)/1.04 var(--font-display);margin:12px 0;color:#fff6e4}.ah-room-copy>p:last-child{color:#d1d8ce;font-size:14px}.ah-back{display:inline-flex;align-items:center;color:#efd295;font-size:12px;margin-bottom:18px;gap:8px}
+.ah-fish-room{border:1px solid #428c9b66;border-radius:16px;background:#0b2531;overflow:hidden}.ah-fish-info{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:22px}.ah-fish-info h2{font:500 32px var(--font-display);margin:7px 0}.ah-fish-info p:not(.ah-eyebrow),.ah-fish-actions p{font-size:12px;color:#bfced0;line-height:1.6}.ah-fish-score{display:grid;grid-template-columns:auto auto;align-items:center;gap:5px 10px;color:#cdebf0}.ah-fish-score strong{font-size:26px}.ah-fish-score span{grid-column:2;font-size:11px}
+.ah-aquarium{position:relative;height:clamp(300px,45vw,500px);overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 48% -10%,#84d8c9,#167b97 32%,#103e67 64%,#071b37 95%)}.ah-aquarium::after{content:"";position:absolute;bottom:0;height:18%;width:100%;background:radial-gradient(ellipse at 8% 100%,#143d41 0 25%,transparent 26%),radial-gradient(ellipse at 88% 100%,#16404a 0 24%,transparent 25%);z-index:-1}
+.ah-water-rays{position:absolute;inset:0;opacity:.18;background:repeating-conic-gradient(from 145deg at 50% 0%,transparent 0deg 8deg,#c7ffef 10deg 13deg,transparent 16deg 24deg);z-index:-1}.ah-bubble{position:absolute;border:1px solid #b0e9ec66;border-radius:50%;width:24px;height:24px;z-index:-1}.b1{left:12%;top:15%}.b2{left:80%;top:45%;width:14px;height:14px}.b3{left:57%;top:12%;width:40px;height:40px}
+.ah-fish-target{position:absolute;transform:translate(-50%,-50%);padding:6px;border-radius:50%;background:#0b314a55;box-shadow:0 0 25px #b2eff61a;transition:background .15s}.ah-fish-target:hover,.ah-fish-target:focus-visible{background:#ffffff35;outline:2px solid currentColor;outline-offset:3px}
+.ah-fish-message{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:8px;text-align:center;padding:20px;color:#e5fafa;background:#061a2c55}.ah-fish-message h3{font:500 38px var(--font-display)}.ah-fish-message p{max-width:300px;font-size:13px;color:#d2e8ec}
+.ah-fish-actions{padding:20px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}.ah-fish-actions .ah-back{margin:0}
+.ah-shell button:focus-visible{outline:2px solid #f0d18b;outline-offset:3px}
+.ah-shell .animate-pulse{animation-duration:1s}
+@media(max-width:1100px){.ah-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ah-hero{min-height:420px}.ah-balance{position:relative;inset:auto;margin-top:20px;align-self:flex-start}.ah-hero{flex-direction:column;align-items:flex-start}.ah-hero-copy h1{font-size:clamp(44px,7vw,72px)}}
+@media(max-width:620px){.ah-top-inner,.ah-main{padding:14px}.ah-navigation{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap}.ah-hero{padding:24px 18px;min-height:390px}.ah-hero-copy h1{font-size:44px}.ah-art-hero .ah-art-shade{background:linear-gradient(90deg,#081b15ef,#081b1580)}.ah-card-grid{gap:10px}.ah-card-body{padding:12px}.ah-card-body h3{font-size:23px}.ah-art{min-height:130px}.ah-service-grid{grid-template-columns:1fr}.ah-room-header{padding:18px;min-height:185px}.ah-fish-target svg{width:42px;height:42px}.ah-balance{width:100%}}
+@media(prefers-reduced-motion:reduce){.ah-shell *,.ah-shell *::before,.ah-shell *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

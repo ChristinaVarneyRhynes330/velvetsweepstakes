@@ -16,3 +16,7 @@ Restore is intentionally a manual, offline operation: stop every local instance,
 
 ## Known boundaries
 No real-value features. No public registration, production hosting, independent fairness certification, or automatic age verification. MFA secrets rely on local OS protection. Original artwork requires an explicit authorized import; external fonts may fall back to local fonts. Legacy Base44 accounts are not automatically migrated. The local verification previously succeeded according to the project owner; subsequent changes require a new verification run. GitHub Actions failures were observed without usable job logs; do not treat CI as passed until confirmed.
+
+
+## Visual experience update
+Independent floor includes image-led room cards, original local artwork when imported, deterministic decorative CSS fallbacks, search and category filters, responsive navigation, immersive room headers and a separate Sapphire Reef target-practice arcade. The arcade has no coin stake, returns or wallet integration. Existing slot/table game mathematics and server-side protection checks are unchanged. Only one slot title is playable; additional slots and a casino-style fish table are not implemented. This design has not been rendered or browser-tested in the assistant environment. Import the original artwork, verify, and check the local UI before acceptance.
