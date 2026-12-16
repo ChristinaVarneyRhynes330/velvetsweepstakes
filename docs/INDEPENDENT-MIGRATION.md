@@ -30,3 +30,14 @@ The latter initializes a synthetic local account and prints its nonredeemable ba
 7. Keep real-value functionality absent. A future legal/business-model decision requires independent counsel and approvals; this migration does not authorize it.
 
 No paid services or deployments are required for this foundation. No live environment has been changed.
+
+## Phase 2: transactional game domain
+The independent store now exposes trusted local methods for the three existing simulated games. No HTTP or browser access is implemented. The rules live in game-rules.mjs; production randomness uses Node crypto.randomInt. The optional draw argument exists only for deterministic local tests.
+
+- A game command commits its validated stake, any return, stored result and hand state together or rolls back completely.
+- Request IDs are scoped per account, bound to canonical command parameters, and replay historical receipts without generating a second outcome. Use currentBalance after a replay.
+- Blackjack has persisted private state, one active hand per player, ownership checks and versioned moves. Only the public hand view may leave the trusted domain. A pause or exclusion blocks further actions; an unfinished simulated hand remains saved until play is permitted again. A no-pressure cancellation policy is still to be designed.
+- This migration keeps existing game parameters, including the first-nonwild slot convention and whole-coin natural-blackjack rounding. These are explicit review items, not certified payout claims. No new reward mechanics or monetization were added.
+- The independent ledger uses the existing simulation entry kind for separate stake and return rows; immutable command receipts retain game-specific details. The legacy synthetic fixture is internal-only. The eventual authenticated API must not expose fixture deltas, raw database access, injected randomness or approval setters to ordinary users.
+- Run npm run test:independent for the accounting, rules and persisted-command suites. No runtime test result is asserted merely by committing the tests.
+- Remaining: independent authentication/role/session layer, browser API adapter, support and controls UI integration, migration of any authorized data, independent operational testing and removal of Base44 dependencies.
