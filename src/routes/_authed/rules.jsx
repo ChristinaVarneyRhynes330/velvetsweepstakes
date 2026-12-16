@@ -21,7 +21,7 @@ const SECTIONS = [
   },
   {
     title: "How outcomes are produced",
-    body: "Every outcome is drawn on the server with a cryptographic random source and recorded to an append-only ledger with the balance that followed it. The client never decides a result. Slots run five fixed paylines on a weighted symbol set; blackjack deals from a shuffled six-deck shoe and the dealer stands on all seventeens; roulette uses a single-zero European wheel.",
+    body: "Every outcome is drawn on the server with a cryptographic random source and recorded to a ledger with the balance that followed it. Direct record edits are restricted in the transitional prototype; transactional integrity and tamper resistance are still being validated. The client never decides a result. Slots run five fixed paylines on a weighted symbol set; blackjack deals from a shuffled six-deck shoe and the dealer stands on all seventeens; roulette uses a single-zero European wheel.",
   },
   {
     title: "Where the house edge comes from",

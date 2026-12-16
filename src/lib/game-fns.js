@@ -1,6 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireUser } from "@/lib/auth-middleware";
+import { requirePlay } from "./play-guard.server.js";
 
 export const STARTING_COINS = 25000;
 
@@ -66,6 +67,7 @@ export const playSlots = createServerFn({ method: "POST" })
     }
 
     const db = context.getBase44().asServiceRole;
+    await requirePlay(db, context.user.id);
     const profile = await ensureProfile(db, context.user);
     if ((profile.gold_coins || 0) < data.wager) {
       return { ok: false, reason: "insufficient", balance: profile.gold_coins || 0 };
@@ -208,6 +210,8 @@ async function settleHand(db, userId, profile, hand, player, dealer, deck, natur
     dealer_cards: dealer,
     deck,
     status: "resolved",
+    wager: hand.wager,
+    doubled: Boolean(hand.doubled),
     result,
   });
 
@@ -266,6 +270,7 @@ export const startBlackjack = createServerFn({ method: "POST" })
   .validator(z.object({ wager: z.number().int().min(25).max(1000) }))
   .handler(async ({ data, context }) => {
     const db = context.getBase44().asServiceRole;
+    await requirePlay(db, context.user.id);
     const profile = await ensureProfile(db, context.user);
 
     const existing = await db.entities.BlackjackHand.filter({
@@ -317,8 +322,8 @@ export const startBlackjack = createServerFn({ method: "POST" })
       note: `Champagne Blackjack ante · ${data.wager} GC`,
     });
 
-    if (handValue(player) === 21) {
-      return settleHand(db, context.user.id, updated, hand, player, dealer, shoe, true);
+    if (handValue(player) === 21 || handValue(dealer) === 21) {
+      return settleHand(db, context.user.id, updated, hand, player, dealer, shoe, handValue(player) === 21);
     }
 
     return {
@@ -340,6 +345,7 @@ export const blackjackAction = createServerFn({ method: "POST" })
   )
   .handler(async ({ data, context }) => {
     const db = context.getBase44().asServiceRole;
+    await requirePlay(db, context.user.id);
     const hand = await db.entities.BlackjackHand.get(data.handId).catch(() => null);
 
     if (!hand || hand.user_id !== context.user.id || hand.status !== "active") {
@@ -352,6 +358,7 @@ export const blackjackAction = createServerFn({ method: "POST" })
     const dealer = [...(hand.dealer_cards || [])];
 
     if (data.action === "double") {
+      if (player.length !== 2 || hand.doubled) return { ok: false, reason: "invalid_action" };
       if ((profile.gold_coins || 0) < hand.wager) {
         return { ok: false, reason: "insufficient", balance: profile.gold_coins || 0 };
       }
@@ -370,7 +377,7 @@ export const blackjackAction = createServerFn({ method: "POST" })
       });
       profile = { ...profile, gold_coins: afterStake, lifetime_wagered: (profile.lifetime_wagered || 0) + hand.wager };
 
-      const doubled = { ...hand, wager: hand.wager * 2 };
+      const doubled = { ...hand, wager: hand.wager * 2, doubled: true };
       player.push(deck.pop());
       return settleHand(db, context.user.id, profile, doubled, player, dealer, deck, false);
     }
@@ -432,8 +439,12 @@ export const playRoulette = createServerFn({ method: "POST" })
     }),
   )
   .handler(async ({ data, context }) => {
+    if (data.bets.some((bet) => bet.type === "straight" && bet.number === undefined)) {
+      throw Object.assign(new Error("Straight bet requires a number"), { status: 400 });
+    }
     const totalWager = data.bets.reduce((sum, bet) => sum + bet.amount, 0);
     const db = context.getBase44().asServiceRole;
+    await requirePlay(db, context.user.id);
     const profile = await ensureProfile(db, context.user);
 
     if ((profile.gold_coins || 0) < totalWager) {

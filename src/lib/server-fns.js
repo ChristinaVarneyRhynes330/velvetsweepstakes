@@ -1,6 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { requireUser } from "@/lib/auth-middleware";
 import { ensureControls } from "@/lib/account-fns";
+import { approvedTester, requirePlay } from "./play-guard.server.js";
 
 export const STARTING_COINS = 25000;
 export const DAILY_BONUS = 5000;
@@ -28,6 +29,7 @@ export const getWallet = createServerFn({ method: "GET" })
     const db = context.getBase44().asServiceRole;
     const profile = await ensureProfile(db, context.user);
     const controls = await ensureControls(db, context.user);
+    const approved = await approvedTester(db, context.user.id);
     const page = await db.entities.LedgerEntry.filter(
       { user_id: context.user.id },
       { sort: "-created_date", limit: 25 },
@@ -37,7 +39,7 @@ export const getWallet = createServerFn({ method: "GET" })
 
     return {
       profile,
-      controls,
+      controls: { ...controls, adultApproved: approved },
       ledger: rowsOf(page),
       dailyBonus: {
         amount: DAILY_BONUS,
@@ -51,6 +53,7 @@ export const claimDailyBonus = createServerFn({ method: "POST" })
   .middleware([requireUser])
   .handler(async ({ context }) => {
     const db = context.getBase44().asServiceRole;
+    await requirePlay(db, context.user.id);
     const profile = await ensureProfile(db, context.user);
     const last = profile.last_bonus_at ? new Date(profile.last_bonus_at).getTime() : 0;
 

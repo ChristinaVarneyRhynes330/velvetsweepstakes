@@ -68,7 +68,7 @@ function AdminPage() {
         <p className="label-caps">Operator</p>
         <h1 className="mt-2 font-display text-3xl text-foreground">The books</h1>
         <p className="mt-2 max-w-2xl text-xs leading-relaxed text-muted-foreground">
-          Every number here is derived from the ledger, not from a counter we maintain separately.
+          Observed hold is derived from ledger entries; player and round totals also use profile counters. Figures are provisional until reconciled.
           Observed hold is the share of staked coins the house kept.
         </p>
       </div>

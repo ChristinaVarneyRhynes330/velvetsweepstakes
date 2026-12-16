@@ -5,7 +5,9 @@ import { formatStamp } from "@/lib/format";
 export default function PlayGate({ children }) {
   const { controls } = useWallet();
 
-  if (!controls) return children;
+  if (!controls || controls.adultApproved !== true) {
+    return <div role="status" className="rounded-sm border border-border p-6">Play is unavailable until adult tester approval and player controls are confirmed. Contact support if you believe this is an error.</div>;
+  }
 
   const now = Date.now();
   const excludedUntil = controls.self_excluded_until

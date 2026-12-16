@@ -6,7 +6,6 @@ const rowsOf = (result) => (Array.isArray(result) ? result : result?.items || []
 
 const sumOf = (result) => (result?.rows || []).reduce((total, row) => total + (row.sum_amount || 0), 0);
 
-const SUPPORT_OWNERS = ["Maya R.", "Daniel K.", "Priya S."];
 
 export const DEFAULT_CONTROLS = {
   session_reminder_minutes: 0,
@@ -16,13 +15,10 @@ export const DEFAULT_CONTROLS = {
 };
 
 export async function ensureControls(db, user) {
-  try {
-    const rows = await db.entities.PlayerControls.filter({ user_id: user.id });
-    if (rows.length) return rows[0];
-    return await db.entities.PlayerControls.create({ user_id: user.id, ...DEFAULT_CONTROLS });
-  } catch {
-    return { user_id: user.id, ...DEFAULT_CONTROLS };
-  }
+  const rows = await db.entities.PlayerControls.filter({ user_id: user.id });
+  if (!Array.isArray(rows) || rows.length > 1) throw new Error("Controls unavailable");
+  if (rows.length === 1) return rows[0];
+  return await db.entities.PlayerControls.create({ user_id: user.id, ...DEFAULT_CONTROLS });
 }
 
 const safe = async (promise, fallback) => {
@@ -108,9 +104,8 @@ export const createSupportCase = createServerFn({ method: "POST" })
   .validator(CaseInput)
   .handler(async ({ data, context }) => {
     const db = context.getBase44().asServiceRole;
-    const previous = await db.entities.SupportCase.count({ user_id: context.user.id }).catch(() => 0);
-    const reference = `AH-${10482 + previous}`;
-    const owner = SUPPORT_OWNERS[previous % SUPPORT_OWNERS.length];
+    const reference = "AH-" + crypto.randomUUID();
+    const owner = "Operator queue";
 
     return db.entities.SupportCase.create({
       user_id: context.user.id,
@@ -160,7 +155,9 @@ export const setSelfExclusion = createServerFn({ method: "POST" })
     const db = context.getBase44().asServiceRole;
     const controls = await ensureControls(db, context.user);
     if (!controls.id) throw new Error("Controls unavailable");
-    const until = new Date(Date.now() + data.days * 86400000).toISOString();
+    const existing = controls.self_excluded_until ? Date.parse(controls.self_excluded_until) : 0;
+    if (!Number.isFinite(existing)) throw new Error("Controls unavailable");
+    const until = new Date(Math.max(existing, Date.now() + data.days * 86400000)).toISOString();
     const updated = await db.entities.PlayerControls.update(controls.id, {
       self_excluded_until: until,
       break_until: "",

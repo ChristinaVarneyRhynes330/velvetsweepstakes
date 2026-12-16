@@ -4,3 +4,6 @@ build/
 .next/
 .env
 .env.local
+
+# Independent local database; never commit player records.
+.independent-data/
