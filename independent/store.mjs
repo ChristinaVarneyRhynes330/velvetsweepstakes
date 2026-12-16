@@ -205,6 +205,12 @@ export function openStore(filename = ":memory:", { draw = randomInt } = {}) {
     const row=db.prepare("SELECT * FROM blackjack_hands WHERE player_id=? AND status='active'").get(id);
     return {balance:balance(id),hand:row?publicHand(JSON.parse(row.state),row.id,row.version):null};
   }
+  function playerControls(id) {
+    requireId(id);
+    const p=get(id);
+    if(!p)throw new Error("Unknown player");
+    return {id:p.id,adultApproved:p.approved===1,break_until:p.break_until,self_excluded_until:p.self_excluded_until};
+  }
   function history(id) {
     requireId(id);
     return db.prepare("SELECT seq,kind,delta,balance_after,created_at FROM ledger WHERE player_id=? ORDER BY seq").all(id);
@@ -218,5 +224,5 @@ export function openStore(filename = ":memory:", { draw = randomInt } = {}) {
     }
     return Boolean(get(id)) && entries.length>0 && running===balance(id);
   }
-  return { createPlayer,setAdultApproval,setPause,applySimulation,playSlots,playRoulette,startBlackjack,blackjackAction,getBlackjackState,history,reconcile,balance,close:()=>db.close() };
+  return { createPlayer,setAdultApproval,setPause,applySimulation,playSlots,playRoulette,startBlackjack,blackjackAction,getBlackjackState,playerControls,history,reconcile,balance,close:()=>db.close() };
 }

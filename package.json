@@ -10,7 +10,9 @@
     "lint:fix": "eslint . --fix",
     "preview": "vite preview",
     "test:independent": "node --test independent/*.test.mjs",
-    "dev:independent": "node independent/demo.mjs"
+    "dev:independent": "node independent/demo.mjs",
+    "serve:independent": "node independent/local.mjs serve",
+    "provision:independent": "node independent/local.mjs provision"
   },
   "dependencies": {
     "@base44/sdk": "^0.8.65",

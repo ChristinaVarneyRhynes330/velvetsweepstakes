@@ -41,3 +41,14 @@ The independent store now exposes trusted local methods for the three existing s
 - The independent ledger uses the existing simulation entry kind for separate stake and return rows; immutable command receipts retain game-specific details. The legacy synthetic fixture is internal-only. The eventual authenticated API must not expose fixture deltas, raw database access, injected randomness or approval setters to ordinary users.
 - Run npm run test:independent for the accounting, rules and persisted-command suites. No runtime test result is asserted merely by committing the tests.
 - Remaining: independent authentication/role/session layer, browser API adapter, support and controls UI integration, migration of any authorized data, independent operational testing and removal of Base44 dependencies.
+
+## Phase 3: local authentication and HTTP boundary
+This is a loopback-only, private developer API, not public hosting or a finished authentication service. Host-only account provisioning generates a random password; there is no public signup. Passwords are salted and hashed with scrypt; random session tokens are stored only as hashes. Browser cookies are HttpOnly and SameSite=Strict, and state changes require the exact loopback origin. HTTP is used only for local development; production requires HTTPS, MFA, recovery, stronger abuse controls, operational hardening and independent security review.
+
+```powershell
+npm run provision:independent -- localtester player
+npm run provision:independent -- localoperator operator
+npm run serve:independent
+```
+
+Use newly generated local credentials, never actual Base44 passwords. Do not share the generated passwords. Do not expose the port, tunnel it, or deploy this server. The local operator may record adult approval only after independent age verification. There is no self-approval endpoint and ordinary players cannot choose roles. Existing Base44 accounts are not imported. The API derives identity from sessions and rejects caller-supplied player identifiers. The existing React frontend has not been connected yet. Run npm run test:independent for the new auth and HTTP suites in addition to previous tests. No test execution is asserted merely by adding them.
