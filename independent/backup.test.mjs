@@ -1,0 +1,27 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {mkdtempSync,rmSync,readFileSync,existsSync} from "node:fs";
+import {tmpdir} from "node:os";
+import {join} from "node:path";
+import {DatabaseSync} from "node:sqlite";
+import {openAuth} from "./auth.mjs";
+import {openStore} from "./store.mjs";
+import {acquireLocalLock} from "./maintenance-lock.mjs";
+import {backupLocal} from "./backup.mjs";
+test("offline backup retains records, strips sessions, and checks exclusive maintenance",t=>{
+ const dir=mkdtempSync(join(tmpdir(),"aurum-backup-"));t.after(()=>rmSync(dir,{recursive:true,force:true}));
+ const auth=openAuth(join(dir,"accounts.sqlite"));
+ const player=auth.provision({username:"tester",password:"backup-test-password"});
+ const login=auth.login("tester","backup-test-password");
+ const store=openStore(join(dir,"aurum-local.sqlite"));store.createPlayer(player.id);
+ store.close();auth.close();
+ const release=acquireLocalLock(dir);
+ assert.throws(()=>backupLocal(dir),/in use/);release();
+ const dest=backupLocal(dir);
+ const m=JSON.parse(readFileSync(join(dest,"manifest.json"),"utf8"));
+ assert.equal(m.files.length,2);assert.equal(m.sessionsRemoved,true);
+ const copy=openAuth(join(dest,"accounts.sqlite"));assert.equal(copy.session(login.token),null);assert.equal(copy.find("tester").id,player.id);copy.close();
+ const original=openAuth(join(dir,"accounts.sqlite"));assert.equal(original.session(login.token).id,player.id);original.close();
+ const copiedStore=openStore(join(dest,"aurum-local.sqlite"));assert.equal(copiedStore.balance(player.id),25000);assert.ok(copiedStore.reconcile(player.id));copiedStore.close();
+ assert.equal(existsSync(join(dir,"maintenance.lock")),false);
+});

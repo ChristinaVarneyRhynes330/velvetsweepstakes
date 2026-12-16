@@ -98,3 +98,7 @@ npm run verify
 Add the displayed secret manually to an authenticator app (SHA1, 6 digits, 30 seconds), then confirm. Wait for a fresh code before logging in. Do not post secrets or codes in chat. The art import explicitly downloads the three original fixed Base44 CDN images into local public/assets; no remote images are loaded by the independent UI, and the original glyphs are the fallback if files are missing. Verify ownership/usage rights before redistributing artwork. This is an importer, not a claim that images have already been downloaded.
 
 CI evidence: the first run for e81ac79 reported failure, with no recorded job steps and no accessible job log. A full test/build pass is not established. Run verify locally and retain the output. No deployment, real-value features or additional paid services.
+
+
+## Local release handoff
+The owner reported successful local verification for the prior revision. The latest revision adds an offline maintenance lock, private backups (sessions stripped from copies), a smoke check for the compiled application, and a consolidated startup guide. Run npm run verify again on this revision. The README and docs/LOCAL-RELEASE.md are now the primary local startup and acceptance instructions. Legacy root code is retained for comparison only. No public deployment, real-value functionality, or destructive data migration is authorized.

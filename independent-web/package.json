@@ -12,10 +12,12 @@
     "test": "node --test \"../independent/*.test.mjs\"",
     "provision": "node ../independent/local.mjs provision",
     "reset": "node ../independent/local.mjs reset",
-    "verify": "npm test && npm run build",
+    "verify": "npm test && npm run build && npm run smoke",
     "mfa-enroll": "node ../independent/local.mjs mfa-enroll",
     "mfa-confirm": "node ../independent/local.mjs mfa-confirm",
-    "import-art": "node ../independent/import-art.mjs"
+    "import-art": "node ../independent/import-art.mjs",
+    "backup": "node ../independent/backup.mjs",
+    "smoke": "node ../independent/smoke-built.mjs"
   },
   "dependencies": {
     "react": "^19.1.0",
