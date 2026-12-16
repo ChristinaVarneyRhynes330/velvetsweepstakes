@@ -78,8 +78,22 @@ export function openAuth(filename = ":memory:") {
     const row=db.prepare("SELECT * FROM accounts WHERE username=?").get(normalizeUsername(username));
     return row?publicAccount(row):null;
   }
+  // Host-only account recovery. All sessions are revoked in the same transaction.
+  function resetPassword(username,password){
+    username=normalizeUsername(username);validatePassword(password);
+    const row=db.prepare("SELECT id FROM accounts WHERE username=?").get(username);
+    if(!row)throw new Error("Unknown local account");
+    const salt=randomBytes(16);
+    const hash=derive(password,salt).toString("hex");
+    db.exec("BEGIN IMMEDIATE");
+    try{
+      db.prepare("UPDATE accounts SET salt=?,password_hash=? WHERE id=?").run(salt.toString("hex"),hash,row.id);
+      db.prepare("DELETE FROM sessions WHERE account_id=?").run(row.id);
+      db.exec("COMMIT");
+    }catch(error){db.exec("ROLLBACK");throw error;}
+  }
   function revoke(id) {
     db.prepare("DELETE FROM sessions WHERE account_id=?").run(id);
   }
-  return {provision,login,session,logout,find,revoke,close:()=>db.close()};
+  return {provision,login,session,logout,find,revoke,resetPassword,close:()=>db.close()};
 }

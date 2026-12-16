@@ -70,13 +70,37 @@ export function createLocalApi({auth,store,staticRoot=null}){
       if(req.headers["x-aurum-account"] && req.headers["x-aurum-account"]!==id)fail(409,"Account changed; reload before continuing");
       store.createPlayer(id);
       if(req.method==="GET" && path==="/api/session")return send(res,200,{user});
-      if(req.method==="GET" && path==="/api/wallet")return send(res,200,{balance:store.balance(id),controls:store.playerControls(id),ledger:store.history(id),reconciled:store.reconcile(id)});
+      if(req.method==="GET" && path==="/api/wallet")return send(res,200,{balance:store.balance(id),controls:store.playerControls(id),ledger:store.history(id),reconciled:store.reconcile(id),activity:store.activity(id)});
+      if(req.method==="GET" && path==="/api/support")return send(res,200,{items:store.listCases(id,user.role==="operator")});
+      if(req.method==="GET" && path==="/api/operator/summary"){
+        if(user.role!=="operator")fail(403,"Operator access required");
+        return send(res,200,store.operatorSummary());
+      }
       if(req.method==="GET" && path==="/api/blackjack")return send(res,200,store.getBlackjackState(id));
       if(req.method!=="POST")fail(404,"Not found");
       const body=await readJson(req);
+      // A session may have been revoked while an asynchronous body was arriving.
+      if(auth.session(token)?.id!==id)fail(401,"Sign-in required");
       if(path==="/api/logout"){
         strict(body,[]);auth.logout(token);
         return send(res,200,{ok:true},{"Set-Cookie":COOKIE+"=; HttpOnly; SameSite=Strict; Path=/; Max-Age=0"});
+      }
+      if(path==="/api/controls/preferences"){
+        strict(body,["minutes","optOut"]);
+        return send(res,200,store.savePreferences(id,body));
+      }
+      if(path==="/api/support/create"){
+        if(user.role!=="player")fail(403,"Player account required");
+        strict(body,["category","subject","message"]);
+        return send(res,201,store.createCase(id,body));
+      }
+      if(path==="/api/support/reply"){
+        strict(body,user.role==="operator"?["caseId","message","status"]:["caseId","message"]);
+        return send(res,200,store.addCaseEvent(id,body,user.role==="operator"));
+      }
+      if(path==="/api/receipt"){
+        strict(body,["requestId"]);
+        return send(res,200,{receipt:store.gameReceipt(id,requestId(body.requestId))});
       }
       if(path==="/api/controls/pause"){
         strict(body,["kind","durationMs"]);
@@ -91,7 +115,7 @@ export function createLocalApi({auth,store,staticRoot=null}){
         const account=auth.find(body.username);
         if(!account||account.role!=="player")fail(404,"Player not found");
         store.createPlayer(account.id);
-        store.setAdultApproval(account.id,body.approved);
+        store.setAdultApproval(account.id,body.approved,id);
         return send(res,200,{ok:true});
       }
       if(user.role!=="player")fail(403,"Player account required");

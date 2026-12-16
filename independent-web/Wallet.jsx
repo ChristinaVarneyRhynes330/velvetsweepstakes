@@ -11,6 +11,6 @@ export function WalletProvider({children}){
  },[]);
  const applyBalance=useCallback(balance=>{++serial.current;setState(s=>s?{...s,balance}:s);},[]);
  useEffect(()=>{refresh().catch(()=>{});const timer=setInterval(()=>refresh().catch(()=>{}),30000);return()=>{clearInterval(timer);++serial.current;};},[refresh]);
- return <Context.Provider value={{profile:state?{gold_coins:state.balance}:null,controls:state?.controls,ledger:state?.ledger||[],reconciled:state?.reconciled,refresh,applyBalance,error,loading:!state&&!error}}>{children}</Context.Provider>;
+ return <Context.Provider value={{profile:state?{gold_coins:state.balance}:null,controls:state?.controls,ledger:state?.ledger||[],reconciled:state?.reconciled,activity:state?.activity,refresh,applyBalance,error,loading:!state&&!error}}>{children}</Context.Provider>;
 }
 export function useWallet(){const c=useContext(Context);if(!c)throw new Error("Wallet provider missing");return c;}

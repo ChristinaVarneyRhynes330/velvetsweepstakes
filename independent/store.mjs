@@ -33,6 +33,43 @@ export function openStore(filename = ":memory:", { draw = randomInt } = {}) {
       created_at TEXT NOT NULL,
       UNIQUE(player_id, request_id)
     ) STRICT;
+    CREATE TABLE IF NOT EXISTS player_preferences (
+      player_id TEXT PRIMARY KEY REFERENCES players(id),
+      reminder_minutes INTEGER NOT NULL DEFAULT 0 CHECK(reminder_minutes IN (0,15,30,60)),
+      marketing_opt_out INTEGER NOT NULL DEFAULT 1 CHECK(marketing_opt_out IN (0,1))
+    ) STRICT;
+    CREATE TABLE IF NOT EXISTS support_cases (
+      id TEXT PRIMARY KEY,
+      player_id TEXT NOT NULL REFERENCES players(id),
+      category TEXT NOT NULL CHECK(category IN ('account','verification','fairness','accessibility','feedback','other')),
+      subject TEXT NOT NULL,
+      created_at TEXT NOT NULL
+    ) STRICT;
+    CREATE TABLE IF NOT EXISTS support_events (
+      seq INTEGER PRIMARY KEY,
+      case_id TEXT NOT NULL REFERENCES support_cases(id),
+      actor_id TEXT NOT NULL REFERENCES players(id),
+      actor_role TEXT NOT NULL CHECK(actor_role IN ('player','operator')),
+      status TEXT NOT NULL CHECK(status IN ('open','reviewing','resolved')),
+      message TEXT NOT NULL,
+      created_at TEXT NOT NULL
+    ) STRICT;
+    CREATE INDEX IF NOT EXISTS support_events_case ON support_events(case_id,seq);
+    CREATE TRIGGER IF NOT EXISTS support_events_no_update BEFORE UPDATE ON support_events
+      BEGIN SELECT RAISE(ABORT,'support history is append-only'); END;
+    CREATE TRIGGER IF NOT EXISTS support_events_no_delete BEFORE DELETE ON support_events
+      BEGIN SELECT RAISE(ABORT,'support history is append-only'); END;
+    CREATE TABLE IF NOT EXISTS approval_events (
+      seq INTEGER PRIMARY KEY,
+      player_id TEXT NOT NULL REFERENCES players(id),
+      actor_id TEXT NOT NULL REFERENCES players(id),
+      approved INTEGER NOT NULL CHECK(approved IN (0,1)),
+      created_at TEXT NOT NULL
+    ) STRICT;
+    CREATE TRIGGER IF NOT EXISTS approval_events_no_update BEFORE UPDATE ON approval_events
+      BEGIN SELECT RAISE(ABORT,'approval history is append-only'); END;
+    CREATE TRIGGER IF NOT EXISTS approval_events_no_delete BEFORE DELETE ON approval_events
+      BEGIN SELECT RAISE(ABORT,'approval history is append-only'); END;
     CREATE TABLE IF NOT EXISTS game_commands (
       player_id TEXT NOT NULL REFERENCES players(id),
       request_id TEXT NOT NULL,
@@ -89,12 +126,16 @@ export function openStore(filename = ":memory:", { draw = randomInt } = {}) {
   }
   // Operator-only development boundary. Caller must have independently confirmed age.
   // No automated age verification or authentication is provided by this local module.
-  function setAdultApproval(id, approved) {
+  function setAdultApproval(id, approved, actorId = null) {
     requireId(id);
     if (typeof approved !== "boolean") throw new Error("Invalid approval");
     return tx(() => {
       if (!get(id)) throw new Error("Unknown player");
       db.prepare("UPDATE players SET approved=? WHERE id=?").run(Number(approved), id);
+      if(actorId!==null){
+        requireId(actorId);
+        db.prepare("INSERT INTO approval_events(player_id,actor_id,approved,created_at) VALUES(?,?,?,?)").run(id,actorId,Number(approved),new Date().toISOString());
+      }
     });
   }
   function setPause(id, field, durationMs, now = Date.now()) {
@@ -209,7 +250,74 @@ export function openStore(filename = ":memory:", { draw = randomInt } = {}) {
     requireId(id);
     const p=get(id);
     if(!p)throw new Error("Unknown player");
-    return {id:p.id,adultApproved:p.approved===1,break_until:p.break_until,self_excluded_until:p.self_excluded_until};
+    const pref=db.prepare("SELECT * FROM player_preferences WHERE player_id=?").get(id);
+    return {id:p.id,adultApproved:p.approved===1,break_until:p.break_until,self_excluded_until:p.self_excluded_until,session_reminder_minutes:pref?.reminder_minutes??0,marketing_opt_out:pref?Boolean(pref.marketing_opt_out):true};
+  }
+  function savePreferences(id,{minutes,optOut}){
+    requireId(id);
+    if(![0,15,30,60].includes(minutes)||typeof optOut!=="boolean")throw new Error("Invalid preferences");
+    return tx(()=>{
+      if(!get(id))throw new Error("Unknown player");
+      db.prepare("INSERT INTO player_preferences(player_id,reminder_minutes,marketing_opt_out) VALUES(?,?,?) ON CONFLICT(player_id) DO UPDATE SET reminder_minutes=excluded.reminder_minutes,marketing_opt_out=excluded.marketing_opt_out").run(id,minutes,Number(optOut));
+      return playerControls(id);
+    });
+  }
+  function cleanText(value,min,max){
+    if(typeof value!=="string"||value.trim().length<min||value.trim().length>max)throw new Error("Invalid support text");
+    return value.trim();
+  }
+  const stamp=()=>new Date().toISOString();
+  function createCase(id,{category,subject,message}){
+    requireId(id);subject=cleanText(subject,3,120);message=cleanText(message,10,2000);
+    if(!["account","verification","fairness","accessibility","feedback","other"].includes(category))throw new Error("Invalid support category");
+    return tx(()=>{
+      if(!get(id))throw new Error("Unknown player");
+      const count=db.prepare("SELECT count(*) AS n FROM support_cases WHERE player_id=? AND created_at>?").get(id,new Date(Date.now()-3600000).toISOString()).n;
+      if(count>=10)throw Object.assign(new Error("Too many support cases"),{status:429});
+      const caseId=randomUUID();
+      db.prepare("INSERT INTO support_cases(id,player_id,category,subject,created_at) VALUES(?,?,?,?,?)").run(caseId,id,category,subject,stamp());
+      db.prepare("INSERT INTO support_events(case_id,actor_id,actor_role,status,message,created_at) VALUES(?,?,?,?,?,?)").run(caseId,id,"player","open",message,stamp());
+      return {id:caseId};
+    });
+  }
+  function caseView(row){
+    const events=db.prepare("SELECT seq,actor_role,status,message,created_at FROM support_events WHERE case_id=? ORDER BY seq").all(row.id);
+    return {id:row.id,category:row.category,subject:row.subject,created_at:row.created_at,status:events.at(-1)?.status??"open",events};
+  }
+  function listCases(id,operator=false){
+    requireId(id);
+    const rows=operator?db.prepare("SELECT * FROM support_cases ORDER BY created_at DESC LIMIT 100").all():db.prepare("SELECT * FROM support_cases WHERE player_id=? ORDER BY created_at DESC LIMIT 100").all(id);
+    return rows.map(caseView);
+  }
+  function addCaseEvent(id,{caseId,message,status},operator=false){
+    requireId(id);requireId(caseId);message=cleanText(message,1,2000);
+    if(operator&&!["open","reviewing","resolved"].includes(status))throw new Error("Invalid case status");
+    return tx(()=>{
+      const row=db.prepare("SELECT * FROM support_cases WHERE id=?").get(caseId);
+      if(!row||(!operator&&row.player_id!==id))throw Object.assign(new Error("Case not found"),{status:404});
+      const prior=db.prepare("SELECT count(*) AS n FROM support_events WHERE case_id=?").get(caseId);
+      if(prior.n>=200)throw Object.assign(new Error("Case message limit reached"),{status:409});
+      db.prepare("INSERT INTO support_events(case_id,actor_id,actor_role,status,message,created_at) VALUES(?,?,?,?,?,?)").run(caseId,id,operator?"operator":"player",operator?status:"open",message,stamp());
+      return caseView(row);
+    });
+  }
+  function activity(id){
+    requireId(id);
+    if(!get(id))throw new Error("Unknown player");
+    const r=db.prepare("SELECT COALESCE(SUM(CASE WHEN request_id LIKE 'game:%:stake' THEN -delta ELSE 0 END),0) AS staked, COALESCE(SUM(CASE WHEN request_id LIKE 'game:%:return' THEN delta ELSE 0 END),0) AS returned FROM ledger WHERE player_id=?").get(id);
+    return {...r,net:r.returned-r.staked,returnRate:r.staked?r.returned/r.staked:null};
+  }
+  function operatorSummary(){
+    const players=db.prepare("SELECT count(*) AS count,COALESCE(sum(approved),0) AS approved FROM players").get();
+    const receipts=db.prepare("SELECT count(*) AS count FROM game_commands").get().count;
+    const cases=db.prepare("SELECT count(*) AS count FROM support_cases").get().count;
+    const outstanding=db.prepare("SELECT count(*) AS count FROM support_cases c WHERE (SELECT status FROM support_events e WHERE e.case_id=c.id ORDER BY seq DESC LIMIT 1)!='resolved'").get().count;
+    return {localAccounts:players.count,approved:players.approved,receipts,cases,outstanding};
+  }
+  function gameReceipt(id,requestId){
+    requireId(id);requireId(requestId);
+    const row=db.prepare("SELECT response FROM game_commands WHERE player_id=? AND request_id=?").get(id,requestId);
+    return row?{...JSON.parse(row.response),replay:true,currentBalance:balance(id)}:null;
   }
   function history(id) {
     requireId(id);
@@ -224,5 +332,5 @@ export function openStore(filename = ":memory:", { draw = randomInt } = {}) {
     }
     return Boolean(get(id)) && entries.length>0 && running===balance(id);
   }
-  return { createPlayer,setAdultApproval,setPause,applySimulation,playSlots,playRoulette,startBlackjack,blackjackAction,getBlackjackState,playerControls,history,reconcile,balance,close:()=>db.close() };
+  return { createPlayer,setAdultApproval,setPause,applySimulation,playSlots,playRoulette,startBlackjack,blackjackAction,getBlackjackState,playerControls,savePreferences,createCase,listCases,addCaseEvent,activity,operatorSummary,gameReceipt,history,reconcile,balance,close:()=>db.close() };
 }

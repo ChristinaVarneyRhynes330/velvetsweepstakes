@@ -33,6 +33,8 @@ export async function recoverPending(){
  const key="aurum.pending."+accountId;
  const prior=JSON.parse(sessionStorage.getItem(key)||"null");
  if(!prior)return null;
- const {path,payload}=JSON.parse(prior.fingerprint);
- return command(path,payload);
+ // Read-only recovery: never initiate an uncommitted round by checking its receipt.
+ const result=await api("receipt",{requestId:prior.requestId});
+ if(result.receipt){sessionStorage.removeItem(key);return result.receipt;}
+ throw new Error("No committed receipt found. The original selection can be retried explicitly, or stop here.");
 }
