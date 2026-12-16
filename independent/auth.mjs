@@ -1,6 +1,7 @@
 // Local-only account/session service. No public registration or production security claim.
 import { DatabaseSync } from "node:sqlite";
 import { randomBytes, randomUUID, scryptSync, timingSafeEqual, createHash } from "node:crypto";
+import {base32,newSecret,matchStep} from "./totp.mjs";
 
 const SESSION_MS = 8 * 60 * 60 * 1000;
 const hashToken = token => createHash("sha256").update(token).digest("hex");
@@ -31,6 +32,12 @@ export function openAuth(filename = ":memory:") {
       role TEXT NOT NULL CHECK(role IN ('player','operator')),
       disabled INTEGER NOT NULL DEFAULT 0 CHECK(disabled IN (0,1))
     ) STRICT;
+    CREATE TABLE IF NOT EXISTS account_mfa (
+      account_id TEXT PRIMARY KEY REFERENCES accounts(id),
+      secret_hex TEXT NOT NULL,
+      enabled INTEGER NOT NULL DEFAULT 0 CHECK(enabled IN (0,1)),
+      last_step INTEGER NOT NULL DEFAULT -1
+    ) STRICT;
     CREATE TABLE IF NOT EXISTS sessions (
       token_hash TEXT PRIMARY KEY,
       account_id TEXT NOT NULL REFERENCES accounts(id),
@@ -49,7 +56,7 @@ export function openAuth(filename = ":memory:") {
       .run(id,username,salt.toString("hex"),derive(password,salt).toString("hex"),role);
     return {id,username,role};
   }
-  function login(username, password, now = Date.now()) {
+  function login(username, password, now = Date.now(), code = undefined) {
     if (typeof password !== "string" || password.length > 256) return null;
     let normalized;
     try { normalized = normalizeUsername(username); } catch { return null; }
@@ -60,6 +67,17 @@ export function openAuth(filename = ":memory:") {
     const token = randomBytes(32).toString("base64url");
     db.exec("BEGIN IMMEDIATE");
     try {
+      // Re-read under the write lock so host resets cannot race session creation.
+      const current=db.prepare("SELECT * FROM accounts WHERE id=?").get(row.id);
+      if(!current||current.disabled||current.password_hash!==row.password_hash||current.salt!==row.salt){
+        db.exec("ROLLBACK");return null;
+      }
+      const factor=db.prepare("SELECT * FROM account_mfa WHERE account_id=?").get(row.id);
+      if(factor){
+        const step=factor.enabled?matchStep(Buffer.from(factor.secret_hex,"hex"),code,now,factor.last_step):null;
+        if(step===null){db.exec("ROLLBACK");return null;}
+        db.prepare("UPDATE account_mfa SET last_step=? WHERE account_id=?").run(step,row.id);
+      }
       db.prepare("DELETE FROM sessions WHERE expires_at<=?").run(now);
       db.prepare("INSERT INTO sessions(token_hash,account_id,expires_at) VALUES(?,?,?)").run(hashToken(token),row.id,now+SESSION_MS);
       db.exec("COMMIT");
@@ -92,8 +110,31 @@ export function openAuth(filename = ":memory:") {
       db.exec("COMMIT");
     }catch(error){db.exec("ROLLBACK");throw error;}
   }
+  // Host-only enrollment/re-enrollment. Pending enrollment blocks sign-in.
+  // The local host is the trust boundary; these methods are never HTTP endpoints.
+  function beginMfa(username){
+    const account=find(username);if(!account)throw new Error("Unknown local account");
+    const secret=newSecret();
+    db.exec("BEGIN IMMEDIATE");
+    try{
+      db.prepare("INSERT INTO account_mfa(account_id,secret_hex,enabled,last_step) VALUES(?,?,0,-1) ON CONFLICT(account_id) DO UPDATE SET secret_hex=excluded.secret_hex,enabled=0,last_step=-1").run(account.id,secret.toString("hex"));
+      db.prepare("DELETE FROM sessions WHERE account_id=?").run(account.id);
+      db.exec("COMMIT");return base32(secret);
+    }catch(error){db.exec("ROLLBACK");throw error;}
+  }
+  function confirmMfa(username,code,now=Date.now()){
+    const account=find(username);if(!account)throw new Error("Unknown local account");
+    db.exec("BEGIN IMMEDIATE");
+    try{
+      const factor=db.prepare("SELECT * FROM account_mfa WHERE account_id=?").get(account.id);
+      const step=factor&&!factor.enabled?matchStep(Buffer.from(factor.secret_hex,"hex"),code,now,factor.last_step):null;
+      if(step===null){db.exec("ROLLBACK");return false;}
+      db.prepare("UPDATE account_mfa SET enabled=1,last_step=? WHERE account_id=?").run(step,account.id);
+      db.exec("COMMIT");return true;
+    }catch(error){db.exec("ROLLBACK");throw error;}
+  }
   function revoke(id) {
     db.prepare("DELETE FROM sessions WHERE account_id=?").run(id);
   }
-  return {provision,login,session,logout,find,revoke,resetPassword,close:()=>db.close()};
+  return {provision,login,session,logout,find,revoke,resetPassword,beginMfa,confirmMfa,close:()=>db.close()};
 }

@@ -56,9 +56,9 @@ export function createLocalApi({auth,store,staticRoot=null}){
       if(req.method==="POST" && path==="/api/login"){
         const now=Date.now();if(now-loginWindow>=60000){loginWindow=now;loginCount=0;}
         if(++loginCount>12)fail(429,"Too many sign-in attempts");
-        const body=strict(await readJson(req),["username","password"]);
-        const result=auth.login(body.username,body.password);
-        if(!result)fail(401,"Invalid credentials");
+        const body=strict(await readJson(req),["username","password","code"]);
+        const result=auth.login(body.username,body.password,Date.now(),body.code);
+        if(!result)fail(401,"Invalid credentials or authenticator code");
         try{store.createPlayer(result.account.id);}catch(error){auth.logout(result.token);throw error;}
         return send(res,200,{user:result.account},{"Set-Cookie":COOKIE+"="+result.token+"; HttpOnly; SameSite=Strict; Path=/; Max-Age=28800"});
       }

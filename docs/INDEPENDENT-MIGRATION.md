@@ -83,3 +83,18 @@ New independent operations: player support/feedback case creation and reply hist
 
 
 Validation: run `npm run verify` from `independent-web` to run the Node test suites and build the standalone UI. The repository includes a read-only GitHub Actions verification workflow for the development branch (standard public repository runner, no deployment or secrets). Check its actual run result before treating the application as validated. The standalone lockfile is still outstanding.
+
+
+## Phase 6: authenticator enrollment and original art
+Optional local TOTP is implemented for both roles. Enrolling revokes existing sessions and blocks password-only login until the host confirms the authenticator. Codes are single-use within a time step. Re-enrollment is host-only and revokes sessions; password resets do not remove the factor. Existing accounts remain password-only until enrolled. Enroll operator accounts before private playtesting. This is not a production MFA service: secrets are stored in the local SQLite file and the host/OS permissions are the trust boundary. Do not publish the service or share its database.
+
+From independent-web:
+```powershell
+npm run mfa-enroll -- localoperator
+npm run mfa-confirm -- localoperator
+npm run import-art
+npm run verify
+```
+Add the displayed secret manually to an authenticator app (SHA1, 6 digits, 30 seconds), then confirm. Wait for a fresh code before logging in. Do not post secrets or codes in chat. The art import explicitly downloads the three original fixed Base44 CDN images into local public/assets; no remote images are loaded by the independent UI, and the original glyphs are the fallback if files are missing. Verify ownership/usage rights before redistributing artwork. This is an importer, not a claim that images have already been downloaded.
+
+CI evidence: the first run for e81ac79 reported failure, with no recorded job steps and no accessible job log. A full test/build pass is not established. Run verify locally and retain the output. No deployment, real-value features or additional paid services.

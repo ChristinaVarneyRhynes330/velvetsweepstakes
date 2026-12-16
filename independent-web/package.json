@@ -12,7 +12,10 @@
     "test": "node --test \"../independent/*.test.mjs\"",
     "provision": "node ../independent/local.mjs provision",
     "reset": "node ../independent/local.mjs reset",
-    "verify": "npm test && npm run build"
+    "verify": "npm test && npm run build",
+    "mfa-enroll": "node ../independent/local.mjs mfa-enroll",
+    "mfa-confirm": "node ../independent/local.mjs mfa-confirm",
+    "import-art": "node ../independent/import-art.mjs"
   },
   "dependencies": {
     "react": "^19.1.0",
