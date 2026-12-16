@@ -1,5 +1,7 @@
 // Loopback-only development API. No payment, prize, account registration or production deployment.
 import { createServer } from "node:http";
+import { readFile } from "node:fs/promises";
+import { join, extname } from "node:path";
 
 const COOKIE="aurum_local_session";
 const MAX_BODY=8192;
@@ -28,7 +30,16 @@ function send(res,status,data,headers={}){
   res.writeHead(status,{"Content-Type":"application/json; charset=utf-8","Cache-Control":"no-store","X-Content-Type-Options":"nosniff","Referrer-Policy":"no-referrer","Content-Security-Policy":"default-src 'none'","X-Frame-Options":"DENY",...headers});
   res.end(JSON.stringify(data));
 }
-export function createLocalApi({auth,store}){
+const staticTypes={".html":"text/html; charset=utf-8",".js":"text/javascript; charset=utf-8",".css":"text/css; charset=utf-8",".svg":"image/svg+xml",".png":"image/png",".webp":"image/webp",".woff2":"font/woff2"};
+async function serveBrowser(res,path,root){
+ const name=path==="/"?"index.html":/^\/assets\/[A-Za-z0-9_.-]+$/.test(path)?path.slice(1):null;
+ if(!name)fail(404,"Not found");
+ const type=staticTypes[extname(name)];if(!type)fail(404,"Not found");
+ let bytes;try{bytes=await readFile(join(root,name));}catch(e){if(e.code==="ENOENT")fail(404,"Browser build missing; run npm run build:independent");throw e;}
+ res.writeHead(200,{"Content-Type":type,"Cache-Control":"no-store","X-Content-Type-Options":"nosniff","Referrer-Policy":"no-referrer","X-Frame-Options":"DENY","Content-Security-Policy":"default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"});
+ res.end(bytes);
+}
+export function createLocalApi({auth,store,staticRoot=null}){
   // Bounded, per-process login throttling; not suitable for public or distributed hosting.
   let loginWindow=0,loginCount=0;
   const server=createServer(async(req,res)=>{
@@ -40,6 +51,7 @@ export function createLocalApi({auth,store}){
       if(req.headers.origin && req.headers.origin!==origin)fail(403,"Cross-origin request rejected");
       if(req.method==="POST" && req.headers.origin!==origin)fail(403,"Same-origin request required");
       const path=req.url;
+      if(staticRoot && req.method==="GET" && (path==="/" || path.startsWith("/assets/")))return await serveBrowser(res,path,staticRoot);
       if(req.method==="GET" && path==="/api/health")return send(res,200,{ok:true,mode:"local-simulation",purchases:false,prizes:false});
       if(req.method==="POST" && path==="/api/login"){
         const now=Date.now();if(now-loginWindow>=60000){loginWindow=now;loginCount=0;}
@@ -55,6 +67,7 @@ export function createLocalApi({auth,store}){
       if(!user)fail(401,"Sign-in required");
       // Account identifier always comes from the authenticated session, never from request JSON.
       const id=user.id;
+      if(req.headers["x-aurum-account"] && req.headers["x-aurum-account"]!==id)fail(409,"Account changed; reload before continuing");
       store.createPlayer(id);
       if(req.method==="GET" && path==="/api/session")return send(res,200,{user});
       if(req.method==="GET" && path==="/api/wallet")return send(res,200,{balance:store.balance(id),controls:store.playerControls(id),ledger:store.history(id),reconciled:store.reconcile(id)});

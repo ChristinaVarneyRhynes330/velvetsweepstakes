@@ -1,4 +1,5 @@
 import { mkdirSync } from "node:fs";
+import { resolve } from "node:path";
 import { randomBytes } from "node:crypto";
 import { openAuth } from "./auth.mjs";
 import { openStore } from "./store.mjs";
@@ -17,8 +18,8 @@ if(command==="provision"){
     console.log({username:account.username,role:account.role,password});
   }finally{auth.close();store.close();}
 }else if(command==="serve"){
-  const server=createLocalApi({auth,store});
-  server.listen(4317,"127.0.0.1",()=>console.log("Local simulation API: http://127.0.0.1:4317/api/health"));
+  const server=createLocalApi({auth,store,staticRoot:resolve("dist/independent")});
+  server.listen(4317,"127.0.0.1",()=>console.log("Local simulation API: http://127.0.0.1:4317/"));
   const shutdown=()=>server.close(()=>{auth.close();store.close();});
   process.once("SIGINT",shutdown);process.once("SIGTERM",shutdown);
 }else{

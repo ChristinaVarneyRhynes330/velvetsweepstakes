@@ -96,7 +96,7 @@ export default function SlotsMachine() {
             ) : null}
             {!error && win === null && !spinning ? (
               <span className="text-muted-foreground">
-                {canSpin ? "Five lines in play." : "Claim the daily bonus to keep playing."}
+                {canSpin ? "Five lines in play." : "No further play available with this balance."}
               </span>
             ) : null}
           </div>

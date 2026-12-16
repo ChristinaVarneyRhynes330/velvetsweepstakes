@@ -52,3 +52,16 @@ npm run serve:independent
 ```
 
 Use newly generated local credentials, never actual Base44 passwords. Do not share the generated passwords. Do not expose the port, tunnel it, or deploy this server. The local operator may record adult approval only after independent age verification. There is no self-approval endpoint and ordinary players cannot choose roles. Existing Base44 accounts are not imported. The API derives identity from sessions and rejects caller-supplied player identifiers. The existing React frontend has not been connected yet. Run npm run test:independent for the new auth and HTTP suites in addition to previous tests. No test execution is asserted merely by adding them.
+
+## Phase 4: independent browser vertical slice
+The alternate Vite build reuses the original branded game components, theme, symbol art and card UI. It does not use Base44 plugins, auth SDK, server functions or the original TanStack route tree. The same-origin local HTTP service serves the built static UI. The independent lobby uses local glyphs rather than remote Base44-hosted game artwork; original artwork migration and the full legacy route layout remain pending. The interface supports local login, wallet history, three simulated rooms, pause/exclusion, operator adult approval and interrupted command recovery. No bonus mechanics or real-value functions were added.
+
+From the repository root with Node 22.13+ (and a Node version supported by the installed Vite):
+```powershell
+npm ci
+npm run test:independent
+npm run provision:independent -- localtester player
+npm run provision:independent -- localoperator operator
+npm run start:independent
+```
+Open http://127.0.0.1:4317/ (not localhost). Provision each account only once. Sign in as the operator, record approval after independently verifying adult eligibility, sign out, and sign in as the player. Do not expose this server externally. The old Base44 scripts remain available, but are not used by the alternate build. Build and browser smoke tests must be executed locally; no execution is claimed by committing the code. Pending: full support and admin workflows, MFA/recovery, asset localization, original route parity, dependency pruning, integration testing and production review.

@@ -12,7 +12,9 @@
     "test:independent": "node --test independent/*.test.mjs",
     "dev:independent": "node independent/demo.mjs",
     "serve:independent": "node independent/local.mjs serve",
-    "provision:independent": "node independent/local.mjs provision"
+    "provision:independent": "node independent/local.mjs provision",
+    "build:independent": "vite build --config vite.independent.config.mjs",
+    "start:independent": "npm run build:independent && npm run serve:independent"
   },
   "dependencies": {
     "@base44/sdk": "^0.8.65",

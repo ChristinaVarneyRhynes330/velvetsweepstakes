@@ -192,7 +192,7 @@ export default function BlackjackTable() {
             <button
               type="button"
               onClick={() => act("double")}
-              disabled={busy || balance < (hand?.wager ?? 0)}
+              disabled={busy || hand?.playerCards?.length !== 2 || balance < (hand?.wager ?? 0)}
               className="rounded-sm border border-border/70 py-3 text-[0.62rem] uppercase tracking-[0.24em] text-muted-foreground disabled:opacity-40"
             >
               Double
