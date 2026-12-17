@@ -1,6 +1,6 @@
 import React,{useEffect,useState} from "react";
 import {createRoot} from "react-dom/client";
-import "@/index.css";
+import "./theme.css";
 import "./floor.css";
 import {Floor,RoomHeader,FLOOR_GAMES,navLabels} from "./Floor";
 import FishArcade from "./FishArcade";
@@ -57,3 +57,4 @@ function App(){
  return user?<WalletProvider key={user.id}><Account user={user} onLogout={()=>login(null)}/></WalletProvider>:<Login onLogin={login}/>;
 }
 createRoot(document.getElementById("root")).render(<App/>);
+

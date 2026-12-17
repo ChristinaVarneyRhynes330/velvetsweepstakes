@@ -36,7 +36,7 @@ async function serveBrowser(res,path,root){
  if(!name)fail(404,"Not found");
  const type=staticTypes[extname(name)];if(!type)fail(404,"Not found");
  let bytes;try{bytes=await readFile(join(root,name));}catch(e){if(e.code==="ENOENT")fail(404,"Browser build missing; run npm run build:independent");throw e;}
- res.writeHead(200,{"Content-Type":type,"Cache-Control":"no-store","X-Content-Type-Options":"nosniff","Referrer-Policy":"no-referrer","X-Frame-Options":"DENY","Content-Security-Policy":"default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"});
+ res.writeHead(200,{"Content-Type":type,"Cache-Control":"no-store","X-Content-Type-Options":"nosniff","Referrer-Policy":"no-referrer","X-Frame-Options":"DENY","Content-Security-Policy":"default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"});
  res.end(bytes);
 }
 export function createLocalApi({auth,store,staticRoot=null}){
@@ -144,3 +144,4 @@ export function createLocalApi({auth,store,staticRoot=null}){
   server.headersTimeout=10000;
   return server;
 }
+

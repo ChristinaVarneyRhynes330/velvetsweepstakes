@@ -1,6 +1,6 @@
 import {useState} from "react";
 import {ArrowUpRight,Search,LayoutGrid,Spade,Diamond,Fish,ShieldCheck,Wallet,SlidersHorizontal,LifeBuoy} from "lucide-react";
-import {GAMES} from "@/lib/games";
+import {GAMES} from "./local-games.mjs";
 export const FLOOR_GAMES=[...GAMES.map(g=>({...g,category:g.id==="slots"?"Slots":"Table games"})),{id:"fish",name:"Sapphire Reef",tagline:"An underwater, points-only target arcade.",category:"Arcade",meta:"Free practice · no coin stake",glyph:"◉",gradient:"from-cyan-900 via-blue-950 to-background"}];
 export const navLabels={lobby:"Casino floor",slots:"Emerald Vault",blackjack:"Champagne Blackjack",roulette:"Rouge Roulette",fish:"Sapphire Reef",wallet:"Wallet",controls:"Player controls",support:"Concierge",rules:"Rules",operator:"Operations"};
 const cats=[["All games",LayoutGrid],["Slots",Diamond],["Table games",Spade],["Arcade",Fish]];
@@ -10,7 +10,7 @@ export function RoomArt({game,hero=false}){
    <div className="ah-orbit"/><div className="ah-orbit ah-orbit-inner"/>
    <span className="ah-art-symbol">{game.id==="slots"?"✦":game.id==="blackjack"?"♠":game.id==="roulette"?"◉":"✧"}</span>
    {game.id==="fish"&&<><Fish className="ah-reef-fish one"/><Fish className="ah-reef-fish two"/><Fish className="ah-reef-fish three"/></>}
-   {game.image&&!failed&&<img src={"/assets/aurum-"+game.id+".png"} alt="" onError={()=>F(true)}/>}
+   {game.image&&!failed&&<img src={game.image} alt="" onError={()=>F(true)}/>}
    <div className="ah-art-shade"/>
  </div>;
 }
@@ -36,3 +36,4 @@ export function Floor({onNavigate,balance,operator}){
 export function RoomHeader({game,onBack}){
  return <section className={"ah-room-header ah-room-"+game.id}><RoomArt game={game}/><div className="ah-room-copy"><button className="ah-back" onClick={onBack}>← Casino floor</button><p className="ah-eyebrow">{game.category} · {game.meta}</p><h1>{game.name}</h1><p>{game.tagline}</p></div></section>;
 }
+
