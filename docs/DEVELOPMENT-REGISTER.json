@@ -1,0 +1,240 @@
+{
+  "schemaVersion": 1,
+  "primaryBranch": "development/independent-foundation",
+  "reconciledThrough": "4d62717fbd6e9a554be00fec80ba5c836054833a",
+  "updated": "2026-12-17",
+  "tasks": [
+    {
+      "id": "FOUND-01",
+      "title": "Independent local transactional storage and simulated game domain",
+      "status": "implemented",
+      "evidence": "docs/INDEPENDENT-MIGRATION.md phases 1–2; game/store suites included in recorded baseline",
+      "paths": [
+        "independent/store.mjs",
+        "independent/game-rules.mjs",
+        "independent/game-store.test.mjs"
+      ],
+      "next": "Preserve; verify regression or fix documented defect only."
+    },
+    {
+      "id": "FOUND-02",
+      "title": "Local account provisioning, authentication, role/eligibility checks and HTTP boundary",
+      "status": "implemented",
+      "evidence": "docs/INDEPENDENT-MIGRATION.md phases 3, 5 and 6",
+      "paths": [
+        "independent/auth.mjs",
+        "independent/http.mjs",
+        "independent/totp.mjs",
+        "independent/local.mjs"
+      ],
+      "next": "Preserve; no duplicate login or access layer."
+    },
+    {
+      "id": "FOUND-03",
+      "title": "Independent frontend, wallet, three simulated games, player controls and support",
+      "status": "implemented",
+      "evidence": "docs/INDEPENDENT-MIGRATION.md phases 4–5; build and browser gates open",
+      "paths": [
+        "independent-web/main.jsx",
+        "independent-web/Floor.jsx",
+        "independent-web/Wallet.jsx",
+        "independent-web/Support.jsx"
+      ],
+      "next": "Verify existing app before proposing parity changes."
+    },
+    {
+      "id": "FOUND-04",
+      "title": "Local assets boundary, backup and operational safeguards",
+      "status": "implemented",
+      "evidence": "docs/INDEPENDENT-BASELINE-2026-12-17.md: 39/39 historical candidate tests; importer does not mean artwork downloaded",
+      "paths": [
+        "independent/asset-independence.test.mjs",
+        "independent/import-art.mjs",
+        "independent/backup.mjs",
+        "independent/maintenance-lock.mjs"
+      ],
+      "next": "Preserve; verify rights and actual artwork files separately."
+    },
+    {
+      "id": "G0-01",
+      "title": "Current consolidated baseline domain tests and independent build/smoke/lint",
+      "status": "pending",
+      "evidence": "43/43 previously recorded at persona preview revision; full build, smoke, lint and reproducible lockfile not established at current head",
+      "paths": [
+        "docs/INDEPENDENT-BASELINE-2026-12-17.md",
+        "docs/LOCAL-RELEASE.md",
+        "independent-web/package.json"
+      ],
+      "next": "Run current Node tests, independent install/build/smoke, lint and review lockfile; record exact commit and results, no duplicate implementation."
+    },
+    {
+      "id": "G0-02",
+      "title": "Full application browser, network and operational acceptance",
+      "status": "pending",
+      "evidence": "Existing local-release and baseline checklists; no full current browser acceptance recorded",
+      "paths": [
+        "docs/LOCAL-RELEASE.md",
+        "docs/INDEPENDENT-BASELINE-2026-12-17.md"
+      ],
+      "next": "Verify actual app on desktop/mobile, same-origin network and account controls with synthetic accounts only.",
+      "requiresVerified": [
+        "G0-01"
+      ]
+    },
+    {
+      "id": "PS-01",
+      "title": "Fictional persona draft and validation",
+      "status": "implemented",
+      "evidence": "f117407098caa4c20ccaea84d3a08cd06292b11a; prior passing persona draft tests",
+      "paths": [
+        "independent/persona-draft.mjs",
+        "independent/persona-draft.test.mjs"
+      ],
+      "next": "Reuse existing data and validation; avoid duplicate models."
+    },
+    {
+      "id": "PS-02",
+      "title": "Optional persona studio, live editorial text, validation, continue/edit/skip/reset/exit",
+      "status": "implemented",
+      "evidence": "8d6a55d635758239b79f2dc8bb02d9229184138d; docs/PERSONA-STUDIO-PREVIEW.md records 43/43 tests and pending browser checks",
+      "paths": [
+        "independent-web/persona-preview/studio.mjs",
+        "independent/persona-studio-state.mjs",
+        "independent/persona-studio-state.test.mjs"
+      ],
+      "next": "Extend the existing mountable module; do not recreate working controls."
+    },
+    {
+      "id": "PS-03",
+      "title": "Restricted local persona preview server and salon placeholder",
+      "status": "implemented",
+      "evidence": "8d6a55d635758239b79f2dc8bb02d9229184138d; loopback and allowed resource tests",
+      "paths": [
+        "independent/persona-preview-server.mjs",
+        "independent/persona-preview-server.test.mjs",
+        "independent-web/persona-preview/preview.mjs"
+      ],
+      "next": "Preserve isolation; salon design is separate open task."
+    },
+    {
+      "id": "S04-01",
+      "title": "Provisional editorial materials, typography and responsive styling",
+      "status": "implemented",
+      "evidence": "4d62717fbd6e9a554be00fec80ba5c836054833a; CSS committed; no visual QA",
+      "paths": [
+        "independent-web/persona-preview/studio.css"
+      ],
+      "next": "Review this actual CSS and rendered result before modifying. Final artwork and visual acceptance remain open."
+    },
+    {
+      "id": "S04-02",
+      "title": "Allowlisted local art/font support for persona preview",
+      "status": "pending",
+      "evidence": "Current preview CSP blocks images/fonts; identified but not implemented",
+      "paths": [
+        "independent/persona-preview-server.mjs",
+        "independent/persona-preview-server.test.mjs"
+      ],
+      "next": "Review exact needed local assets, extend only allowlisted types/paths and regression tests; keep external network blocked."
+    },
+    {
+      "id": "S04-03",
+      "title": "Original cinematic artwork and final visual direction",
+      "status": "pending",
+      "evidence": "No original final artwork verified in persona preview; founder approval pending per preview doc",
+      "paths": [
+        "docs/PERSONA-STUDIO-PREVIEW.md",
+        "independent-web/persona-preview/studio.css"
+      ],
+      "next": "Recover existing approved source artwork/brief first; seek founder approval where creative choices remain open; no paid assets."
+    },
+    {
+      "id": "S04-04",
+      "title": "Cinematic arrival and navigation into existing atelier",
+      "status": "pending",
+      "requires": [
+        "S04-02"
+      ],
+      "evidence": "Sprint 04 plan; not present in existing entry point",
+      "paths": [
+        "independent-web/persona-preview/index.html",
+        "independent-web/persona-preview/preview.mjs"
+      ],
+      "next": "Build arrival as a separate scene; no replacement of persona logic.",
+      "requiresVerified": [
+        "S04-03"
+      ]
+    },
+    {
+      "id": "S04-05",
+      "title": "Immersive Persona Atelier and editorial reveal",
+      "status": "pending",
+      "requires": [],
+      "evidence": "Text preview exists; immersive scene and distinct reveal not implemented",
+      "paths": [
+        "independent-web/persona-preview/studio.mjs",
+        "independent-web/persona-preview/studio.css"
+      ],
+      "next": "Extend PS-02 and S04-01 with scoped artwork, transitions, and reveal.",
+      "requiresVerified": [
+        "S04-03"
+      ]
+    },
+    {
+      "id": "S04-06",
+      "title": "Creative Salon experience beyond placeholder; connected preview navigation",
+      "status": "pending",
+      "requires": [],
+      "evidence": "Current salon placeholder only",
+      "paths": [
+        "independent-web/persona-preview/studio.mjs"
+      ],
+      "next": "Extend placeholder with approved local creative interactions; no publishing or reward mechanics.",
+      "requiresVerified": [
+        "S04-03"
+      ]
+    },
+    {
+      "id": "S04-07",
+      "title": "Persona preview browser, accessibility, privacy and responsive verification",
+      "status": "pending",
+      "requires": [
+        "S04-04",
+        "S04-05",
+        "S04-06"
+      ],
+      "evidence": "docs/PERSONA-STUDIO-PREVIEW.md browser checks pending; prior Chromium unavailable",
+      "paths": [
+        "docs/PERSONA-STUDIO-PREVIEW.md"
+      ],
+      "next": "Verify at 360/768/1440px, keyboard/touch, focus, reduced motion, privacy, no external calls; record evidence."
+    },
+    {
+      "id": "INT-01",
+      "title": "Integrate creative experience into independent host",
+      "status": "pending",
+      "evidence": "Preview deliberately isolated; host role and session integration not complete",
+      "paths": [
+        "independent-web/main.jsx",
+        "independent-web/persona-preview/studio.mjs"
+      ],
+      "next": "After baseline and preview approval, mount in authorized player view; preserve account change and logout disposal.",
+      "requiresVerified": [
+        "G0-01",
+        "G0-02",
+        "S04-07"
+      ]
+    },
+    {
+      "id": "FUT-01",
+      "title": "Community showcases or public/redeemable functionality",
+      "status": "blocked",
+      "evidence": "Privacy and release scope; not approved for public deployment or real-value functions",
+      "paths": [
+        "docs/LOCAL-RELEASE.md",
+        "docs/PERSONA-STUDIO-PREVIEW.md"
+      ],
+      "next": "Separate owner decision and applicable legal/privacy/security review before work."
+    }
+  ]
+}

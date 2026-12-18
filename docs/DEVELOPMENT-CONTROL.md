@@ -1,0 +1,53 @@
+# AURUM — Development control and anti-rework protocol
+
+Effective 2026-12-17. Read before each development session, including resumed chats, automated work, and GitHub connector-only edits.
+
+## Canonical branch and boundaries
+
+- Repository: `ChristinaVarneyRhynes330/velvetsweepstakes`; primary development branch: `development/independent-foundation`.
+- `main` is the untouched legacy reference. Do not push to, deploy from, or merge into main during independent development.
+- `development/persona-studio-preview` and `development/aurum-sprint-04` are retained historical snapshots; their commits were fast-forwarded into the canonical branch. Do not continue active work there. No new branches per sprint without explicit owner approval and a documented reason.
+- The independent runtime is `independent-web/` plus `independent/`; root Base44 scripts/dependencies and legacy source are retained reference material, not the current development target. Existing shared imports must be checked before editing.
+- Keep all work local-only, adult, simulated non-redeemable entertainment. No paid new services, dependencies without justification, public deployment, payments, prize or redemption functionality, or production data handling.
+
+## Start-of-session gate (mandatory)
+
+1. Fetch origin, check branch, HEAD and working-tree status, preserve uncommitted work. Do not reset, force-push, stash or delete user changes without explicit authorization. If checkout/remote diverges, stop writes and reconcile.
+2. Read this guide, [the canonical task register](DEVELOPMENT-REGISTER.json), the relevant documentation, and recent Git history. Inspect actual existing files, tests, dependencies, assets and prior commits for the requested capability. Do not use chat recaps as sole evidence.
+3. Identify existing task IDs and compare requested scope with status, paths, evidence, prerequisites and next action. Search for overlapping implementations, routes, components, definitions, and art assets before adding new ones. If already implemented, verify or extend it; do not recreate it. If requested scope is not in the register, first record a new unique ID, evidence of the search, intended acceptance criteria, affected paths and dependencies.
+4. Run the read-only preflight before starting each task. For a local checkout, after safely selecting the canonical branch:
+
+```powershell
+git fetch origin
+git status --short --branch
+git log -6 --oneline
+node scripts/development-preflight.mjs --list
+node scripts/development-preflight.mjs G0-01
+```
+
+Replace G0-01 with the intended task ID. The script rejects work on wrong, stale or dirty checkouts, completed/blocked tasks, missing known paths and unmet prerequisites. It compares the last fetched origin ref; it cannot guarantee freshness without fetch. Use `--review` for read-only review/verification of existing tasks; a review is not permission to change completed code. If using the GitHub connector without a checkout, perform equivalent checks directly against the current remote head, use a pinned reference to read sources, and use an expected-head/non-force write. Report if execution is unavailable; do not claim preflight or runtime tests passed when they did not.
+
+5. Record the session entry (date, current head, task, exact files reviewed, evidence found, gaps, planned checks). A short entry in the register/task evidence or appended session notes in this guide is sufficient; no new planning document just to restart an existing task.
+
+## Status and evidence rules
+
+- **pending:** documented gap, no claim of completion; **in-progress:** scoped work begun; **implemented:** code exists, not necessarily accepted; **verified:** named acceptance checks executed with recorded result; **blocked:** cannot proceed until specified dependency/decision is resolved.
+- `requires` means prerequisite implemented or verified; `requiresVerified` means verification required. Owner art-direction approval is a verification gate. Full host integration awaits G0 and persona preview verification.
+- Previously implemented and verified tasks may not be re-entered as new implementation. To correct or improve a completed task, register a separate scoped follow-up or explicitly reopen it with the concrete defect/change, rationale, source evidence, and regression acceptance criteria. Reopening is not a blanket rewrite. Never downgrade historical evidence without a reason.
+- Store evidence as dated commit SHA, path, exact command/test result or approved decision. Distinguish previous revision results from current revision. Do not use percentages or claims of completion unsupported by the register.
+- Before editing, map change to existing source; preserve behavior and add only missing work. No duplicate setup, migrations, screens, validation or packages. Never destroy local databases, user assets, credentials or working functionality.
+- Before committing, inspect the diff, run relevant existing tests and new regression checks, then update the same task record: status, actual paths, evidence, remaining gaps and next action. Commit source and register together when possible. Record pending verification and owner decisions explicitly. After commit confirm the new canonical head and main unchanged.
+- The register is an index of known repository evidence, not a replacement for the product blueprint, source, or existing release checklists. When the owner supplies a newer governing blueprint, reconcile its requirement IDs into the same register; do not create a competing checklist.
+
+## Existing authoritative evidence
+
+- [README](../README.md): independent startup.
+- [Independent migration history](INDEPENDENT-MIGRATION.md): phases 1–6 and handoff.
+- [Baseline evidence](INDEPENDENT-BASELINE-2026-12-17.md): historical 39 tests, open build/lockfile gates.
+- [Local release checklist](LOCAL-RELEASE.md): operational acceptance and backups.
+- [Persona studio notes](PERSONA-STUDIO-PREVIEW.md): historical 43/43 tests, privacy constraints, open browser checks.
+- Task register seeded from inspected repository sources/commits, not a new application acceptance run. The previous master blueprint was not found in the inspected docs directory; reconcile it when available rather than assume missing requirements were implemented.
+
+## Session log
+
+- 2026-12-17 — Verified branch ancestry: foundation f117407098caa4c20ccaea84d3a08cd06292b11a; persona 8d6a55d635758239b79f2dc8bb02d9229184138d; Sprint 04 4d62717fbd6e9a554be00fec80ba5c836054833a. Fast-forwarded foundation without force; legacy main e87b2f4e23fb7d32b4656d59e1474b390fdd08d7 unchanged; retained both snapshot branches. Reviewed AGENTS, README, migration, baseline, release, persona docs and package scripts. Seeded 18 task records. Read-only preflight exercised in disposable Git fixture: list, eligible task, review mode, duplicate-work rejection, prerequisite rejection, blocked-task rejection, wrong-branch rejection, dirty-tree rejection and divergent-local-head rejection. No application tests rerun and no visual approval claimed during consolidation. Next action: G0-01 verification.

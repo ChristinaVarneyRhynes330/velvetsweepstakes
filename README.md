@@ -2,6 +2,10 @@
 
 Independent local development application for adults. All currency is simulated; no purchases, transfers, prizes, cash value or redemption. Do not deploy publicly.
 
+## Development controls
+
+Before resuming, read [Development control](docs/DEVELOPMENT-CONTROL.md) and the [task register](docs/DEVELOPMENT-REGISTER.json). They are the single continuation checkpoint for active independent development. Fetch and inspect the current canonical branch, then use `node scripts/development-preflight.mjs --list` and the task-specific preflight. The Persona Studio/Sprint 04 snapshot branches are retained for history only.
+
 ## Start the independent application
 From the repository root, use the `development/independent-foundation` branch and Node.js 22 LTS (22.13+; use a release compatible with Vite).
 ```powershell

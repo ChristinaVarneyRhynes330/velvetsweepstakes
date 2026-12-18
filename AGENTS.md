@@ -1,5 +1,11 @@
 # AGENTS.md
 
+## Mandatory independent development controls (AURUM)
+
+For resumed work or independent development, start with [Development control](docs/DEVELOPMENT-CONTROL.md) and [the canonical task register](docs/DEVELOPMENT-REGISTER.json). These govern task selection, anti-rework checks, branch selection, testing and handoff. Do not start implementation without checking the current register, actual branch/head, prior commits and existing source. Run the documented preflight (or its remote equivalent) before editing. Use `development/independent-foundation` only unless the owner approves an exception; `main` is a preserved legacy reference. Do not create a new branch for each sprint or duplicate completed functionality. Update task evidence and status with each scoped change.
+
+The independent application is the standalone `independent-web/` and `independent/` architecture. The historical Base44 instructions below apply **only to explicitly authorized legacy Base44 work**; do not install Base44 skills/dependencies or follow legacy publish/setup commands for independent development. Preserve applicable security conventions, local-only restrictions and existing shared-source compatibility. Never deploy or introduce paid/real-value functionality without separate authorization.
+
 ## Project Context
 
 This is a Base44 app repository built with **TanStack Start** (React 19, plain JavaScript — no TypeScript): file-based routes, server functions and server routes, server-side rendering by default. Treat it as user-owned application code, keep changes focused on the user's request, and preserve the conventions below.
