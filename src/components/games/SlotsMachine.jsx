@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 
 const WAGERS = [10, 25, 50, 100, 250];
 
-export default function SlotsMachine() {
+export default function SlotsMachine({ emerald = false }) {
   const { profile, applyBalance } = useWallet();
   const [wager, setWager] = useState(25);
   const [spinning, setSpinning] = useState(false);
@@ -49,12 +49,14 @@ export default function SlotsMachine() {
   }
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[1.6fr_1fr]">
+    <div className={emerald ? "ev-game-layout" : "grid gap-6 lg:grid-cols-[1.6fr_1fr]"}>
       <div>
         <div className="aurum-slot-console rounded-sm border border-border/70 bg-card/50 p-4 sm:p-6">
-          <SlotReels reels={reels} spinning={spinning} lines={lines} />
+          <SlotReels reels={reels} spinning={spinning} lines={lines} emerald={emerald} />
 
-          <div className="mt-5 flex flex-wrap items-center gap-2">
+          <div className={emerald ? "ev-controls" : undefined}>
+          <div className={emerald ? "ev-stakes" : "mt-5 flex flex-wrap items-center gap-2"}>
+            {emerald && <span className="ev-stake-label">Stake</span>}
             {WAGERS.map((amount) => (
               <button
                 key={amount}
@@ -83,6 +85,7 @@ export default function SlotsMachine() {
             {spinning ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
             {spinning ? "Spinning" : `Spin · ${wager} GC`}
           </button>
+          </div>
 
           <div role="status" aria-live="polite" className="aurum-slot-result mt-4 min-h-[1.5rem] text-center text-xs">
             {error ? <span className="text-destructive">{error}</span> : null}
@@ -104,7 +107,12 @@ export default function SlotsMachine() {
         </div>
       </div>
 
-      <SlotPaytable />
+      {emerald ? (
+        <details className="ev-rules">
+          <summary>Rules &amp; paytable</summary>
+          <SlotPaytable emerald />
+        </details>
+      ) : <SlotPaytable />}
     </div>
   );
 }

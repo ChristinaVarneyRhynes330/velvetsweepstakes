@@ -1,6 +1,7 @@
 import { SLOT_DISPLAY, SLOT_PAYS } from "@/lib/slotSymbols";
+import SlotSymbol from "@/components/games/SlotSymbol";
 
-export default function SlotPaytable() {
+export default function SlotPaytable({ emerald = false }) {
   return (
     <div className="aurum-slot-paytable rounded-sm border border-border/70 bg-card/40 p-5">
       <p className="label-caps">Paytable</p>
@@ -14,7 +15,7 @@ export default function SlotPaytable() {
           return (
             <div key={row.id} className="flex items-center justify-between gap-3 text-xs">
               <span className="flex items-center gap-2">
-                <span aria-hidden="true" data-symbol={row.id} className={`aurum-slot-pay-symbol font-display text-base ${display.className}`}>{display.glyph}</span>
+                <span aria-hidden="true" data-symbol={row.id} className={`aurum-slot-pay-symbol font-display text-base ${display.className}`}>{emerald ? <SlotSymbol key={row.id} symbol={row.id} emerald /> : display.glyph}</span>
                 <span className="text-muted-foreground">{display.label}</span>
               </span>
               <span className="font-body tabular-nums text-foreground/80">{row.pays}</span>

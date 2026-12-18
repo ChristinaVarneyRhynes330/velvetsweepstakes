@@ -414,7 +414,7 @@
       "requiresVerified": [
         "GV-01"
       ],
-      "evidence": "2026-12-18: private implementation state specification reconciled to the already approved AURUM material direction and recovered component boards. Idle: readable 5x3 glyphs; selected stake: pressed state; spinning: busy/disabled existing controls, reduced-motion support; result: existing server winners only, visible outline and accessible label; errors and blocked balance: existing messages; paytable: same live names and multipliers; room cover/gallery: exact private art plus local/CSS fallback. Owner final graphical acceptance remains GV-05.",
+      "evidence": "2026-12-18: private implementation state specification reconciled to the already approved AURUM material direction and recovered component boards. Idle: readable 5x3 glyphs; selected stake: pressed state; spinning: busy/disabled existing controls, reduced-motion support; result: existing server winners only, visible outline and accessible label; errors and blocked balance: existing messages; paytable: same live names and multipliers; room cover/gallery: exact private art plus local/CSS fallback. Owner final graphical acceptance remains GV-05. 2026-12-18 V01 owner review: the dark CSS interpretation did not match the approved original artwork. Corrective target is G01-A01 five-reel scene geometry, G01-A08 original roller material, G01-A11 treasury, G01-A07 actual blank control surface, accurate live symbols and labels; compact heading, controls and collapsible rules. This changes visual presentation only.",
       "paths": [
         "independent-web/emerald.css",
         "src/components/games/SlotsMachine.jsx",
@@ -430,13 +430,13 @@
       "requiresVerified": [
         "GV-02"
       ],
-      "evidence": "2026-12-18: private V01 export scope only; two recovered originals matched private registry SHA-256. 1920px responsive WebP derivatives cover and gallery, private source/derivative manifest, exact HTTP bytes checked. RGB frame and incompatible symbols used only as references, existing seven live glyphs retained. No new generation, source masters, commercial-license acceptance or final graphical signoff claimed. Private package saved to owner-only master art folder and verified SHA-256.",
+      "evidence": "2026-12-18: private V01 export scope only; two recovered originals matched private registry SHA-256. 1920px responsive WebP derivatives cover and gallery, private source/derivative manifest, exact HTTP bytes checked. RGB frame and incompatible symbols used only as references, existing seven live glyphs retained. No new generation, source masters, commercial-license acceptance or final graphical signoff claimed. Private package saved to owner-only master art folder and verified SHA-256. V02 corrective pass: all eleven existing source masters recovered and Drive SHA-256 matched. Eleven new technical derivatives prepared (transparent cabinet aperture hides all baked symbols, treasury, isolated cylindrical roller, faceted blank control, seven symbol assets). Four symbols extracted from existing art (crown, seven, diamond, wild); three missing suit shapes use original gemstone-textured exact silhouettes (heart, club, spade), provisional artwork pending final owner review. All exports decoded and matched checksums; alpha aperture and symbols checked, private V02 package and static material assembly proof verified owner-only. Existing V01 and original masters unchanged. No new generated art.",
       "paths": [
         "independent/private-art.mjs",
         "independent/emerald-art.test.mjs",
         "independent-web/emerald.css"
       ],
-      "next": "GV-04 integrates initial two-image visual layer; final room acceptance GV-05. Custom seven-symbol art remains a potential explicit follow-up after exact symbol mapping; do not silently change rules."
+      "next": "Reuse V02 exports and original source ID map in private pack; no artwork regeneration or re-inventory. Verify custom suit and source symbol imagery against original design at GV-05."
     },
     {
       "id": "GV-04",
@@ -446,7 +446,7 @@
         "GV-03",
         "S04-02"
       ],
-      "evidence": "2026-12-18: cover/gallery routes isolated to exact optional local derivatives, common bounded reader reused from isolated persona server with original tests retained; scoped independent room styles and live accessibility hooks, no RNG, stake amounts, payouts, wallet, game-store or account logic changed. 54/54 independent Node tests, four new contracts, real derivative GET bytes, module syntax checks. Existing persona preview appearance unchanged. No browser build, lint, smoke, screenshots or CI claimed in this workspace.",
+      "evidence": "2026-12-18: cover/gallery routes isolated to exact optional local derivatives, common bounded reader reused from isolated persona server with original tests retained; scoped independent room styles and live accessibility hooks, no RNG, stake amounts, payouts, wallet, game-store or account logic changed. 54/54 independent Node tests, four new contracts, real derivative GET bytes, module syntax checks. Existing persona preview appearance unchanged. No browser build, lint, smoke, screenshots or CI claimed in this workspace. V02 corrective change after owner explicitly rejected V01 appearance: actual original five-reel cabinet and five repeated original roller strips; seven exact-ID assets with glyph fallback and live labels, real server-only winning outline, rolling prior displayed reel contents while original request runs, reduced motion, compact room composition and collapsible unchanged paytable. Expanded exact local allowlist, no engine, stake, payout, balance, account or player-control changes. 55/55 Node tests (V01 + 1 corrective contract), 11 actual derivative HTTP SHA-256 matches, Python existing browser harness compile, no runtime browser evidence. Offline npm ci could not proceed (locked vite 8.2.6 absent from local npm cache); Chromium unavailable. Static assembly proof is not a browser screenshot.",
       "paths": [
         "independent-web/Floor.jsx",
         "independent-web/main.jsx",
@@ -457,9 +457,11 @@
         "independent/emerald-art.test.mjs",
         "src/components/games/SlotsMachine.jsx",
         "src/components/games/SlotReels.jsx",
-        "src/components/games/SlotPaytable.jsx"
+        "src/components/games/SlotPaytable.jsx",
+        "src/components/games/SlotSymbol.jsx",
+        "scripts/browser-acceptance.py"
       ],
-      "next": "Owner-local npm run verify and inspect Emerald Vault at desktop/mobile, keyboard/touch, missing-art fallback and real server outcomes. Verify before marking GV-04 verified or advancing GV-05."
+      "next": "Run owner-local npm run verify and optional existing scripts/browser-acceptance.py --require-emerald-art; compare real rendered screenshots with approved original G01-A01; inspect desktop control bounds, mobile, keyboard, reduced motion, art fallback and exact server result equality. Do not advance to other rooms until V02 acceptance verified."
     },
     {
       "id": "GV-05",
@@ -468,12 +470,12 @@
       "requiresVerified": [
         "GV-04"
       ],
-      "evidence": "Private master blueprint Section 14, GV.05; not yet executed",
+      "evidence": "Owner rejected V01 appearance after reviewing actual local runtime recording and original reference images. V02 is a corrective implementation, not another concept: all eleven source masters used/recovered as needed, functional proof separate from aesthetic acceptance. Existing screenshot harness extended for 5×3, first-screen desktop spin control, paytable, optional required art, result and winning-cell correspondence. Full browser and founder approval pending.",
       "paths": [
         "scripts/browser-acceptance.py",
         "independent/asset-independence.test.mjs"
       ],
-      "next": "Verify result clarity, accessibility, responsive layouts, network and existing regression checks; founder signoff."
+      "next": "Verify V02 with actual private pack and current branch, compare rendered screenshots directly with source artwork. Resolve named defects only; record owner acceptance before GV-06."
     },
     {
       "id": "GV-06",

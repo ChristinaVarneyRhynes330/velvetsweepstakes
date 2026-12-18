@@ -21,7 +21,7 @@ function raw(port,path,headers={}){
 test('only exact optional Emerald room art is served with local headers and original bytes',async t=>{
  const {root,base}=await fixture(t);
  assert.equal((await fetch(base+'/room-art/emerald/cover.webp')).status,404);
- for(const name of ['cover.webp','gallery.webp']){
+ for(const name of ['cover.webp','gallery.webp','treasury-v02.webp','cabinet-v02.webp','roller-v02.webp','control-v02.webp',...['wild','crown','seven','diamond','club','heart','spade'].map(symbol=>'symbol-'+symbol+'-v02.webp')]){
   await writeFile(join(root,name),webp);
   const response=await fetch(base+'/room-art/emerald/'+name);
   assert.equal(response.status,200);
@@ -36,7 +36,7 @@ test('room art denies unlisted, malformed, oversized, redirected and foreign-ori
  await writeFile(join(root,'manifest.private.json'),'{}');
  await writeFile(join(root,'cover.webp'),'not an image');
  await writeFile(join(root,'gallery.webp'),webp);await truncate(join(root,'gallery.webp'),12*1024*1024+1);
- for(const path of ['/room-art/emerald/','/room-art/emerald/cover.webp','/room-art/emerald/gallery.webp','/room-art/emerald/manifest.private.json','/room-art/emerald/../package.json','/room-art/emerald/%2e%2e%2fpackage.json','/room-art/emerald/%63over.webp','/room-art/emerald/cover.webp?x=1']){
+ for(const path of ['/room-art/emerald/','/room-art/emerald/cover.webp','/room-art/emerald/gallery.webp','/room-art/emerald/manifest.private.json','/room-art/emerald/manifest-v02.private.json','/room-art/emerald/symbol-fake-v02.webp','/room-art/emerald/../package.json','/room-art/emerald/%2e%2e%2fpackage.json','/room-art/emerald/%63over.webp','/room-art/emerald/cover.webp?x=1']){
   assert.equal(await raw(port,path),404,path);
  }
  assert.equal(await raw(port,'/room-art/emerald/cover.webp',{Host:'example.com'}),403);
@@ -59,11 +59,40 @@ test('independent visual treatment preserves local fallback, real symbols and ac
  const [floor,main,css,reels,machine,paytable]=await Promise.all(['independent-web/Floor.jsx','independent-web/main.jsx','independent-web/emerald.css','src/components/games/SlotReels.jsx','src/components/games/SlotsMachine.jsx','src/components/games/SlotPaytable.jsx'].map(read));
  assert.match(floor,/privateImage&&!privateFailed/);
  assert.match(floor,/src=\{game\.image\}/);
- assert.match(main,/view==="slots"\?<div className="ah-emerald-vault"/);
+ assert.match(main,/view==="slots"\?<section className="ah-emerald-vault"/);
+ assert.match(main,/<Game key=\{view\+generation\} emerald\/>/);
  assert.doesNotMatch(css,/https?:\/\/|@import/i);
  assert.match(css,/prefers-reduced-motion/);
  assert.match(reels,/grid-cols-5/);assert.match(reels,/const grid = reels \|\| IDLE/);
  assert.match(reels,/SLOT_DISPLAY\[symbol\]/);assert.match(reels,/data-winning=\{isWinner\}/);
  assert.match(machine,/aria-pressed=\{wager === amount\}/);assert.match(machine,/await playSlots\(/);assert.match(machine,/role="status"/);
  assert.match(paytable,/SLOT_PAYS\.map/);
+});
+
+test('V02 visual layer uses the actual cabinet and roller derivatives; no second engine or fake intermediate result',async()=>{
+ const read=p=>readFile(new URL('../'+p,import.meta.url),'utf8');
+ const [css,reels,machine,symbol,api,rules]=await Promise.all([
+ 'independent-web/emerald.css','src/components/games/SlotReels.jsx','src/components/games/SlotsMachine.jsx',
+ 'src/components/games/SlotSymbol.jsx','independent/http.mjs','independent/game-rules.mjs'].map(read));
+ for(const file of ['treasury-v02','cabinet-v02','roller-v02','control-v02']){
+  assert.ok(css.includes('/room-art/emerald/'+file+'.webp'));
+  assert.ok(api.includes('"'+file+'"'));
+ }
+ assert.match(css,/aspect-ratio:2048 \/ 1170/);
+ assert.match(css,/grid-template-columns:repeat\(5,minmax\(0,1fr\)\)/);
+ assert.match(css,/grid-template-rows:repeat\(3,minmax\(0,1fr\)\)/);
+ assert.match(reels,/const grid = reels \|\| IDLE/);
+ assert.match(reels,/spinning && renderColumn\(column, reelIndex, true\)/);
+ assert.match(reels,/aria-hidden=\{decorative \|\| undefined\}/);
+ assert.match(reels,/!spinning && winners\.has/);
+ assert.doesNotMatch(reels,/Math\.random|playSlots\(/);
+ assert.equal(machine.match(/await playSlots\(/g).length,1);
+ assert.match(machine,/const result = await playSlots\(\{ data: \{ wager \} \}\)/);
+ assert.match(machine,/<details className="ev-rules">/);
+ assert.match(symbol,/!loaded &&/);assert.match(symbol,/onError=\{\(\) => \{ setFailed\(true\); setLoaded\(false\); \}\}/);
+ const engineIds=[...rules.matchAll(/\["(wild|crown|seven|diamond|club|heart|spade)",\d+,\[/g)].map(m=>m[1]);
+ assert.equal(new Set(engineIds).size,7);
+ for(const id of engineIds){
+  assert.ok(symbol.includes('"'+id+'"'));assert.ok(api.includes('"symbol-'+id+'-v02"'));
+ }
 });

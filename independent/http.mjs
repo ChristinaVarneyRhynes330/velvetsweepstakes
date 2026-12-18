@@ -6,7 +6,11 @@ import { fileURLToPath } from "node:url";
 import { readLocalAsset } from "./private-art.mjs";
 const emeraldArt=new Map([
   ["/room-art/emerald/cover.webp",["cover.webp","image/webp"]],
-  ["/room-art/emerald/gallery.webp",["gallery.webp","image/webp"]]
+  ["/room-art/emerald/gallery.webp",["gallery.webp","image/webp"]],
+  ...["treasury-v02","cabinet-v02","roller-v02","control-v02",
+      "symbol-wild-v02","symbol-crown-v02","symbol-seven-v02","symbol-diamond-v02",
+      "symbol-club-v02","symbol-heart-v02","symbol-spade-v02"].map(name=>[
+      "/room-art/emerald/"+name+".webp",[name+".webp","image/webp"]])
 ]);
 const defaultRoomArtRoot=fileURLToPath(new URL("../.aurum-private-art/emerald/",import.meta.url));
 

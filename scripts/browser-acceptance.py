@@ -7,6 +7,7 @@ from playwright.sync_api import sync_playwright, expect
 root=pathlib.Path(__file__).resolve().parent.parent
 parser=argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--report-dir', type=pathlib.Path, help='Directory for synthetic screenshots and JSON evidence (default: a temporary directory).')
+parser.add_argument('--require-emerald-art', action='store_true', help='Require the eleven V02 private runtime derivatives to load.')
 args=parser.parse_args()
 out=(args.report_dir or pathlib.Path(tempfile.mkdtemp(prefix='aurum-browser-'))).resolve()
 out.mkdir(parents=True, exist_ok=True)
@@ -94,10 +95,36 @@ try:
    for n in ['Emerald Vault','Champagne Blackjack','Rouge Roulette','Sapphire Reef']:
     nav(p,n);expect(p.get_by_role('heading',name=n,exact=True)).to_be_visible();page_check(p,'desktop-'+n.lower().replace(' ','-'),True)
   step('approved room UI and desktop bounds',room_views)
+  emerald_assets=['treasury-v02','cabinet-v02','roller-v02','control-v02']+['symbol-'+v+'-v02' for v in ['wild','crown','seven','diamond','club','heart','spade']]
+  def emerald_artwork():
+   nav(p,'Emerald Vault')
+   expect(p.locator('.ev-reel-column')).to_have_count(5)
+   expect(p.locator('.ev-reel-cell')).to_have_count(15)
+   expect(p.locator('.ev-reel-cell[aria-label]')).to_have_count(15)
+   spin=p.get_by_role('button',name=re.compile('Spin ·'))
+   bounds=spin.bounding_box()
+   require(bounds is not None and bounds['y']+bounds['height']<=p.viewport_size['height'],'Desktop spin control below first screen')
+   expect(p.locator('.ev-rules')).not_to_have_attribute('open','')
+   p.locator('.ev-rules summary').click()
+   expect(p.get_by_text('Multipliers are paid per line',exact=False)).to_be_visible()
+   p.locator('.ev-rules summary').click()
+   if args.require_emerald_art:
+    for asset in emerald_assets:
+     require(p.request.get(base+'/room-art/emerald/'+asset+'.webp').status==200,'Missing private asset: '+asset)
+    expect(p.locator('.ev-symbol-image.is-loaded')).to_have_count(15)
+   p.screenshot(path=str(out/'desktop-emerald-v02.png'),full_page=False,animations='disabled')
+   return {'required_art':args.require_emerald_art,'visible_cells':15}
+  step('Emerald V02 cabinet, controls, paytable and optional private artwork',emerald_artwork)
   def games():
    nav(p,'Emerald Vault');spin=p.get_by_role('button',name=re.compile('Spin ·'));expect(spin).to_be_enabled()
    with p.expect_response(lambda r:'/api/games/slots' in r.url or '/api/slots' in r.url) as response:spin.click()
    require(response.value.status==200 and response.value.json().get('ok') is True,'slot API did not succeed');expect(spin).to_be_enabled(timeout=10000)
+   outcome=response.value.json()
+   expect(p.locator('.ev-reel-cell')).to_have_count(15)
+   rendered=p.locator('.ev-reel-cell').evaluate_all("els=>els.map(el=>el.dataset.symbol)")
+   require(rendered==[symbol for column in outcome['reels'] for symbol in column],'Rendered symbols differed from server result')
+   winners={(i,row) for line in outcome['lines'] for i,row in enumerate(line['rows'][:line['count']])}
+   expect(p.locator('.ev-reel-cell[data-winning=true]')).to_have_count(len(winners))
    nav(p,'Champagne Blackjack');deal=p.get_by_role('button',name=re.compile('Deal ·'));expect(deal).to_be_enabled()
    with p.expect_response(lambda r:'blackjack' in r.url and r.request.method=='POST') as response:deal.click()
    require(response.value.status==200,'deal failed');p.wait_for_timeout(750)
@@ -167,7 +194,8 @@ try:
   def expected_statuses():
    unexpected=[n for n in networks if n['status']>=400 and not
     (n['status']==401 and n['url'] in ('/api/session','/api/login','/api/wallet')) and not
-    (n['status']==404 and n['url'] in ('/assets/aurum-slots.png','/assets/aurum-blackjack.png','/assets/aurum-roulette.png'))]
+    (n['status']==404 and n['url'] in ('/assets/aurum-slots.png','/assets/aurum-blackjack.png','/assets/aurum-roulette.png','/room-art/emerald/cover.webp','/room-art/emerald/gallery.webp')) and not
+    (n['status']==404 and not args.require_emerald_art and n['url'] in ['/room-art/emerald/'+name+'.webp' for name in emerald_assets])]
    require(not unexpected,str(unexpected))
   step('no unexpected HTTP errors',expected_statuses)
   for c in [ctx,opctx,mfactx]:c.close()
