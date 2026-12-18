@@ -2,7 +2,7 @@ import { SLOT_DISPLAY, SLOT_PAYS } from "@/lib/slotSymbols";
 
 export default function SlotPaytable() {
   return (
-    <div className="rounded-sm border border-border/70 bg-card/40 p-5">
+    <div className="aurum-slot-paytable rounded-sm border border-border/70 bg-card/40 p-5">
       <p className="label-caps">Paytable</p>
       <p className="mt-2 text-[0.7rem] leading-relaxed text-muted-foreground">
         Multipliers are paid per line on your line bet, which is one fifth of the stake. Three, four
@@ -14,7 +14,7 @@ export default function SlotPaytable() {
           return (
             <div key={row.id} className="flex items-center justify-between gap-3 text-xs">
               <span className="flex items-center gap-2">
-                <span className={`font-display text-base ${display.className}`}>{display.glyph}</span>
+                <span aria-hidden="true" data-symbol={row.id} className={`aurum-slot-pay-symbol font-display text-base ${display.className}`}>{display.glyph}</span>
                 <span className="text-muted-foreground">{display.label}</span>
               </span>
               <span className="font-body tabular-nums text-foreground/80">{row.pays}</span>

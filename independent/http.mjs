@@ -1,7 +1,14 @@
 // Loopback-only development API. No payment, prize, account registration or production deployment.
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
-import { join, extname } from "node:path";
+import { join, extname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import { readLocalAsset } from "./private-art.mjs";
+const emeraldArt=new Map([
+  ["/room-art/emerald/cover.webp",["cover.webp","image/webp"]],
+  ["/room-art/emerald/gallery.webp",["gallery.webp","image/webp"]]
+]);
+const defaultRoomArtRoot=fileURLToPath(new URL("../.aurum-private-art/emerald/",import.meta.url));
 
 const COOKIE="aurum_local_session";
 const MAX_BODY=8192;
@@ -39,7 +46,8 @@ async function serveBrowser(res,path,root){
  res.writeHead(200,{"Content-Type":type,"Cache-Control":"no-store","X-Content-Type-Options":"nosniff","Referrer-Policy":"no-referrer","X-Frame-Options":"DENY","Content-Security-Policy":"default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"});
  res.end(bytes);
 }
-export function createLocalApi({auth,store,staticRoot=null}){
+export function createLocalApi({auth,store,staticRoot=null,roomArtRoot=defaultRoomArtRoot}){
+  const artRoot=resolve(roomArtRoot);
   // Bounded, per-process login throttling; not suitable for public or distributed hosting.
   let loginWindow=0,loginCount=0;
   const server=createServer(async(req,res)=>{
@@ -51,6 +59,16 @@ export function createLocalApi({auth,store,staticRoot=null}){
       if(req.headers.origin && req.headers.origin!==origin)fail(403,"Cross-origin request rejected");
       if(req.method==="POST" && req.headers.origin!==origin)fail(403,"Same-origin request required");
       const path=req.url;
+      // Local-only optional room art. No original masters, directory listings, or arbitrary filenames.
+      if(staticRoot && path.startsWith("/room-art/")){
+        if(req.method!=="GET")return send(res,405,{error:"GET only"},{"Allow":"GET"});
+        const entry=emeraldArt.get(path);
+        if(!entry)fail(404,"Not found");
+        let bytes;try{bytes=await readLocalAsset(artRoot,entry);}catch{fail(404,"Not found");}
+        if(!bytes)fail(404,"Not found");
+        res.writeHead(200,{"Content-Type":entry[1],"Content-Length":bytes.length,"Cache-Control":"no-store","X-Content-Type-Options":"nosniff","Referrer-Policy":"no-referrer","Content-Security-Policy":"default-src 'none'","X-Frame-Options":"DENY"});
+        return res.end(bytes);
+      }
       if(staticRoot && req.method==="GET" && (path==="/" || path.startsWith("/assets/")))return await serveBrowser(res,path,staticRoot);
       if(req.method==="GET" && path==="/api/health")return send(res,200,{ok:true,mode:"local-simulation",purchases:false,prizes:false});
       if(req.method==="POST" && path==="/api/login"){

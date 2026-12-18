@@ -253,7 +253,7 @@
         "S04-05",
         "S04-06"
       ],
-      "evidence": "2026-12-18: all independent Node tests 50/50 (46 baseline + 4 DOM-event journey contract tests); actual seven art files served exact bytes; syntax checks passed. Added optional isolated browser harness for 360/768/1440 px, actual art, interaction, touch/keyboard, reduced motion and local privacy. Chromium launch attempted twice; executable unavailable (system wrapper and Playwright cache). Real browser layout, screen reader, contrast, owner review, full-build/lint and CI are NOT verified.",
+      "evidence": "2026-12-18: all independent Node tests 50/50 (46 baseline + 4 DOM-event journey contract tests); actual seven art files served exact bytes; syntax checks passed. Added optional isolated browser harness for 360/768/1440 px, actual art, interaction, touch/keyboard, reduced motion and local privacy. Chromium launch attempted twice; executable unavailable (system wrapper and Playwright cache). Real browser layout, screen reader, contrast, owner review, full-build/lint and CI are NOT verified. Founder confirmed visual enjoyment of the owner-local persona preview (creative-direction feedback); formal browser/accessibility/privacy/full-host acceptance still pending.",
       "paths": [
         "docs/PERSONA-STUDIO-PREVIEW.md",
         "scripts/persona-preview-acceptance.py",
@@ -393,9 +393,9 @@
     {
       "id": "GV-01",
       "title": "Audit existing room visuals and select flagship",
-      "status": "in-progress",
+      "status": "verified",
       "requiresVerified": [],
-      "evidence": "2026-12-18: private source inventory complete (142 records, 139 distinct hashes, 58 prior master matches, 84 game-source files across 12 historical titles); all source bytes and dimensions checked. Reviewed pinned room catalogue, Floor, rules, local client, fish arcade, legacy importer and asset boundary. Reconcile four existing room paths; propose slots as first visual-only flagship. Five-reel grid incompatible with generated three-reel frame; historical rules are not current engine authority. Further component-level read and founder selection pending; no runtime test or integration claimed.",
+      "evidence": "2026-12-18: reviewed pinned catalogue, Floor, SlotsMachine, SlotReels, SlotPaytable, slot symbol IDs, game rules and current host. Founder authorized proceeding with Emerald Vault as first flagship. Runtime contract: five reels by three rows, five existing lines, seven existing symbol identities; four implemented rooms. Prior private source inventory retained. No engine changes or recreation.",
       "paths": [
         "independent-web/Floor.jsx",
         "independent-web/local-games.mjs",
@@ -405,52 +405,61 @@
         "independent/import-art.mjs",
         "independent/asset-independence.test.mjs"
       ],
-      "next": "Confirm existing component contracts and founder flagship selection; freeze visual-only scope. Use source register with stable IDs privately. Do not repeat inventory or import legacy assets."
+      "next": "Proceed with existing boards and a private first-pass visual layer; no new engine."
     },
     {
       "id": "GV-02",
       "title": "Shared game visual component and state specification",
-      "status": "pending",
+      "status": "verified",
       "requiresVerified": [
         "GV-01"
       ],
-      "evidence": "2026-12-18: shared interface and game-specific concept boards already present in private source inventory; material, component states, readable labels and accessible local runtime specification not yet accepted.",
+      "evidence": "2026-12-18: private implementation state specification reconciled to the already approved AURUM material direction and recovered component boards. Idle: readable 5x3 glyphs; selected stake: pressed state; spinning: busy/disabled existing controls, reduced-motion support; result: existing server winners only, visible outline and accessible label; errors and blocked balance: existing messages; paytable: same live names and multipliers; room cover/gallery: exact private art plus local/CSS fallback. Owner final graphical acceptance remains GV-05.",
       "paths": [
-        "independent-web/Floor.jsx",
-        "independent-web/floor.css",
-        "independent-web/local-games.mjs"
+        "independent-web/emerald.css",
+        "src/components/games/SlotsMachine.jsx",
+        "src/components/games/SlotReels.jsx",
+        "src/components/games/SlotPaytable.jsx"
       ],
-      "next": "After GV-01 verified, reuse existing boards/S04-01/S04-03 and approve state matrix. No new concept boards unless a documented gap exists."
+      "next": "Use cover/gallery exports now; keep exact live symbol IDs and programmatic labels. Do not substitute the incompatible art sheet without an approved alignment follow-up."
     },
     {
       "id": "GV-03",
       "title": "Flagship modular original artwork",
-      "status": "pending",
+      "status": "verified",
       "requiresVerified": [
         "GV-02"
       ],
-      "evidence": "2026-12-18: original source art for twelve historical game concepts already inventoried. Proposed flagship scene, cover, frame, symbol and effect candidates identified; all game sources are RGB without alpha. Modular export, exact engine-symbol alignment, rights, and owner review remain pending.",
+      "evidence": "2026-12-18: private V01 export scope only; two recovered originals matched private registry SHA-256. 1920px responsive WebP derivatives cover and gallery, private source/derivative manifest, exact HTTP bytes checked. RGB frame and incompatible symbols used only as references, existing seven live glyphs retained. No new generation, source masters, commercial-license acceptance or final graphical signoff claimed. Private package saved to owner-only master art folder and verified SHA-256.",
       "paths": [
-        "docs/DEVELOPMENT-REGISTER.json",
-        "independent-web/local-games.mjs"
+        "independent/private-art.mjs",
+        "independent/emerald-art.test.mjs",
+        "independent-web/emerald.css"
       ],
-      "next": "After GV-02 verified, derive only approved missing responsive/modular exports; record private source ID, version, derivative hash, rights and review. Preserve rules and use programmatic functional labels."
+      "next": "GV-04 integrates initial two-image visual layer; final room acceptance GV-05. Custom seven-symbol art remains a potential explicit follow-up after exact symbol mapping; do not silently change rules."
     },
     {
       "id": "GV-04",
       "title": "Flagship visual-only integration",
-      "status": "pending",
+      "status": "implemented",
       "requiresVerified": [
         "GV-03",
         "S04-02"
       ],
-      "evidence": "Private master blueprint Section 14, GV.04; not yet executed",
+      "evidence": "2026-12-18: cover/gallery routes isolated to exact optional local derivatives, common bounded reader reused from isolated persona server with original tests retained; scoped independent room styles and live accessibility hooks, no RNG, stake amounts, payouts, wallet, game-store or account logic changed. 54/54 independent Node tests, four new contracts, real derivative GET bytes, module syntax checks. Existing persona preview appearance unchanged. No browser build, lint, smoke, screenshots or CI claimed in this workspace.",
       "paths": [
         "independent-web/Floor.jsx",
-        "independent-web/floor.css",
-        "independent-web/local-games.mjs"
+        "independent-web/main.jsx",
+        "independent-web/emerald.css",
+        "independent/http.mjs",
+        "independent/private-art.mjs",
+        "independent/persona-preview-server.mjs",
+        "independent/emerald-art.test.mjs",
+        "src/components/games/SlotsMachine.jsx",
+        "src/components/games/SlotReels.jsx",
+        "src/components/games/SlotPaytable.jsx"
       ],
-      "next": "Preserve existing simulation engine, controls and fallback; scoped diff and screenshots."
+      "next": "Owner-local npm run verify and inspect Emerald Vault at desktop/mobile, keyboard/touch, missing-art fallback and real server outcomes. Verify before marking GV-04 verified or advancing GV-05."
     },
     {
       "id": "GV-05",

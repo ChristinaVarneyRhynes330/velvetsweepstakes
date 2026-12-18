@@ -1,0 +1,65 @@
+/* Emerald Vault / AURUM — private visual treatment only.
+   Material reference: existing champagne metal, emerald glass, black marble.
+   Functional labels and engine symbols remain live, never baked into imagery. */
+.ah-room-slots .ah-art-shade{background:linear-gradient(90deg,#071711f5 0%,#0b2019cc 30%,#0b201952 67%,#07171124)}
+.ah-emerald-vault{--ev-gold:#e9cba0;--ev-ink:#0c1f19;--ev-glass:#16392b;color:#f8f0e4}
+.ah-emerald-vault .aurum-slot-console{
+ position:relative;isolation:isolate;overflow:hidden;
+ border:1px solid #b58b5e;border-radius:18px;
+ background:linear-gradient(130deg,#183c2bea,#081812f5),url('/room-art/emerald/gallery.webp') center/cover;
+ box-shadow:inset 0 1px #fbe6c68c,inset 0 -1px #714a30,0 15px 40px #0006;
+ padding:clamp(12px,2.5vw,28px);
+}
+.ah-emerald-vault .aurum-slot-frame{
+ border:2px solid #d8b484;border-radius:13px;
+ background:linear-gradient(145deg,#fff0cf 0%,#9a623e 7%,#e7bf8b 14%,#463128 20%,#24231f 40%,#72543a 76%,#eed4ac 94%,#8b5435);
+ box-shadow:inset 0 0 0 2px #6c452f,inset 0 0 0 4px #ffffff29,0 9px 25px #0009;
+ padding:clamp(7px,1.6vw,18px);
+}
+.ah-emerald-vault .aurum-slot-cell{
+ min-width:0;aspect-ratio:1;position:relative;
+ border:1px solid #b89c795e;border-radius:7px;
+ background:linear-gradient(145deg,#ffffff1c,transparent 40%),linear-gradient(165deg,#244537,#10271d 58%,#102018);
+ box-shadow:inset 0 1px #e9d9bb66,inset 0 -3px 8px #0008,0 2px 3px #0008;
+ font-size:clamp(20px,5vw,52px);color:#f4dfb0;
+}
+.ah-emerald-vault .aurum-slot-cell span,.ah-emerald-vault .aurum-slot-pay-symbol{
+ color:var(--ev-gold);text-shadow:0 2px 1px #503011,0 -1px #fff1d6;filter:none;
+}
+.ah-emerald-vault [data-symbol="heart"] span,.ah-emerald-vault .aurum-slot-pay-symbol[data-symbol="heart"]{color:#f3a6b6;text-shadow:0 2px 2px #6e2138}
+.ah-emerald-vault [data-symbol="diamond"] span,.ah-emerald-vault .aurum-slot-pay-symbol[data-symbol="diamond"]{color:#8ce6bf;text-shadow:0 2px 2px #164f34}
+.ah-emerald-vault [data-symbol="spade"] span,.ah-emerald-vault .aurum-slot-pay-symbol[data-symbol="spade"]{color:#dfe5d8;text-shadow:0 2px 2px #456050}
+.ah-emerald-vault [data-symbol="club"] span,.ah-emerald-vault .aurum-slot-pay-symbol[data-symbol="club"]{color:#bee5d1;text-shadow:0 2px 2px #2d634b}
+.ah-emerald-vault .aurum-slot-cell[data-winning="true"]{border:2px solid #ffe8ad;box-shadow:inset 0 0 0 1px #ffe8ad,0 0 9px #e7d3a38c;background-color:#2e6048}
+.ah-emerald-vault .aurum-slot-stake{
+ min-height:44px;min-width:56px;border:1px solid #ac8b63;
+ border-radius:6px;background:linear-gradient(145deg,#385749,#152820);color:#fff1db;
+ letter-spacing:.05em;box-shadow:inset 0 1px #eee4d343;
+}
+.ah-emerald-vault .aurum-slot-stake[aria-pressed="true"]{background:linear-gradient(145deg,#e6cc9b,#a77a49);color:#241e18;border-color:#fff3d6;box-shadow:inset 0 1px #fff3d6}
+.ah-emerald-vault .aurum-slot-spin{
+ min-height:48px;border:1px solid #ffe9c3;border-radius:9px;
+ background:linear-gradient(165deg,#fff0cc 0%,#c69863 48%,#e3c29b 70%,#ae7d50);
+ color:#1b231b;font-size:.83rem;letter-spacing:.08em;font-weight:750;
+ box-shadow:inset 0 1px #fff7e7,0 4px 12px #0005;
+}
+.ah-emerald-vault .aurum-slot-spin:disabled{background:#283b31;color:#b2bdb1;border-color:#64786c;box-shadow:none}
+.ah-emerald-vault .aurum-slot-stake:disabled{opacity:.55}
+.ah-emerald-vault .aurum-slot-result{min-height:2rem;font-size:.82rem;line-height:1.5}
+.ah-emerald-vault .aurum-slot-result .text-muted-foreground,.ah-emerald-vault .aurum-slot-paytable .text-muted-foreground{color:#e0e8db}
+.ah-emerald-vault .aurum-slot-result .text-primary{color:#f4dca8}
+.ah-emerald-vault .aurum-slot-result .text-destructive{color:#ffb6b0}
+.ah-emerald-vault .aurum-slot-paytable{
+ background:linear-gradient(145deg,#264b3be8,#101d17f5);border:1px solid #b58b5e;border-radius:14px;
+ box-shadow:inset 0 1px #fbe6c65a;padding:clamp(16px,2.5vw,26px);
+}
+.ah-emerald-vault .aurum-slot-paytable .label-caps{font-size:1rem;color:#f6dbac;letter-spacing:.1em}
+.ah-emerald-vault .aurum-slot-paytable p{font-size:.82rem;line-height:1.6}
+.ah-emerald-vault .aurum-slot-paytable .text-xs{font-size:.85rem;padding:6px 0;border-bottom:1px solid #ddc69822}
+.ah-emerald-vault .aurum-slot-pay-symbol{font-size:1.35rem;min-width:25px;text-align:center}
+@media(max-width:440px){
+ .ah-emerald-vault .aurum-slot-frame .grid{gap:4px}
+ .ah-emerald-vault .aurum-slot-stake{padding:8px 9px;min-width:48px}
+ .ah-room-slots .ah-art-shade{background:linear-gradient(90deg,#071711ee,#0b201999)}
+}
+@media(prefers-reduced-motion:reduce){.ah-emerald-vault *{animation:none!important;transition:none!important}}
