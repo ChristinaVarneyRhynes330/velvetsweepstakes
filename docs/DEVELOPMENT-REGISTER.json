@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "primaryBranch": "development/independent-foundation",
-  "reconciledThrough": "c059dca6f284d6ceae535a46e79cad81c14744cb",
+  "reconciledThrough": "e8fabfa2727e9fe026479a1038ed06727a0b2ff7",
   "updated": "2026-12-18",
   "tasks": [
     {
@@ -184,12 +184,12 @@
       "id": "S04-03",
       "title": "Original cinematic artwork and final visual direction",
       "status": "pending",
-      "evidence": "Private blueprint Section 15 records eight original AURUM review masters; historical Velvet Horizon boards are not current brand assets. Final production acceptance remains open.",
+      "evidence": "Private blueprint Sections 15–16: eight original review concepts retained and 58 master library records hash-matched with prior registry. Original brand, world, interface, wardrobe, hair and accessory studies collected. Production acceptance, rights, final exports and integration remain open.",
       "paths": [
         "docs/PERSONA-STUDIO-PREVIEW.md",
         "independent-web/persona-preview/studio.css"
       ],
-      "next": "Retrieve existing private masters by asset ID; verify hashes, rights, typography, responsive exports, contrast and founder acceptance. Produce only missing assets."
+      "next": "Reuse existing masters via private V02 registry, match correct source version/hash, verify rights and prepare only necessary derivatives. No repeat generation absent documented gap."
     },
     {
       "id": "S04-04",
@@ -384,11 +384,19 @@
     {
       "id": "GV-01",
       "title": "Audit existing room visuals and select flagship",
-      "status": "pending",
+      "status": "in-progress",
       "requiresVerified": [],
-      "evidence": "Private master blueprint Section 14, GV.01; not yet executed",
-      "paths": [],
-      "next": "Inspect existing room sources, contracts, assets and tests; record founder selection and visual-only scope."
+      "evidence": "2026-12-18: private source inventory complete (142 records, 139 distinct hashes, 58 prior master matches, 84 game-source files across 12 historical titles); all source bytes and dimensions checked. Reviewed pinned room catalogue, Floor, rules, local client, fish arcade, legacy importer and asset boundary. Reconcile four existing room paths; propose slots as first visual-only flagship. Five-reel grid incompatible with generated three-reel frame; historical rules are not current engine authority. Further component-level read and founder selection pending; no runtime test or integration claimed.",
+      "paths": [
+        "independent-web/Floor.jsx",
+        "independent-web/local-games.mjs",
+        "independent/game-rules.mjs",
+        "independent-web/game-client.mjs",
+        "independent-web/FishArcade.jsx",
+        "independent/import-art.mjs",
+        "independent/asset-independence.test.mjs"
+      ],
+      "next": "Confirm existing component contracts and founder flagship selection; freeze visual-only scope. Use source register with stable IDs privately. Do not repeat inventory or import legacy assets."
     },
     {
       "id": "GV-02",
@@ -397,9 +405,9 @@
       "requiresVerified": [
         "GV-01"
       ],
-      "evidence": "Private master blueprint Section 14, GV.02; not yet executed",
+      "evidence": "2026-12-18: shared interface and game-specific concept boards already present in private source inventory; material, component states, readable labels and accessible local runtime specification not yet accepted.",
       "paths": [],
-      "next": "Reuse S04-01/S04-03; approve accessible shared component states and local asset requirements."
+      "next": "After GV-01 verified, reuse existing boards/S04-01/S04-03 and approve state matrix. No new concept boards unless a documented gap exists."
     },
     {
       "id": "GV-03",
@@ -408,9 +416,9 @@
       "requiresVerified": [
         "GV-02"
       ],
-      "evidence": "Private master blueprint Section 14, GV.03; not yet executed",
+      "evidence": "2026-12-18: original source art for twelve historical game concepts already inventoried. Proposed flagship scene, cover, frame, symbol and effect candidates identified; all game sources are RGB without alpha. Modular export, exact engine-symbol alignment, rights, and owner review remain pending.",
       "paths": [],
-      "next": "Produce only missing modular assets after approval; record private asset IDs, rights, responsive variants and review."
+      "next": "After GV-02 verified, derive only approved missing responsive/modular exports; record private source ID, version, derivative hash, rights and review. Preserve rules and use programmatic functional labels."
     },
     {
       "id": "GV-04",
@@ -451,7 +459,7 @@
     "date": "2026-12-17",
     "inspectedHead": "5268fbb9ebb5e6a7df01211d82783bcd218ab61c",
     "boundary": "Private founder source documents and artwork remain outside this public repository. This is a requirement-ID and evidence index only, not an approval, comprehensive copy, or new checklist.",
-    "sourcePrecedence": "Current AURUM master blueprint (through Section 15) governs private MVP scope with canonical branch evidence; older proposed production workbook releases and tracker are preserved as historical reference. Their ID namespaces must not be confused with current register IDs. No previous approval inferred from planning.",
+    "sourcePrecedence": "Current AURUM master blueprint (through Section 16) governs private MVP scope with canonical branch evidence; older proposed production workbook releases and tracker are preserved as historical reference. Their ID namespaces must not be confused with current register IDs. No previous approval inferred from planning.",
     "sourceInventory": [
       {
         "source": "Earlier production workbook",
@@ -480,7 +488,7 @@
       },
       {
         "source": "AURUM master blueprint (founder export and private current document)",
-        "role": "current product scope and evidence through Section 15"
+        "role": "current product scope and evidence through Section 16"
       },
       {
         "source": "Relevant prior-chat excerpts",
@@ -524,7 +532,19 @@
           "AU-W05",
           "AU-C01"
         ],
-        "status": "Eight generated review masters recorded with hashes in private blueprint; creative direction welcomed by founder; individual final approval, rights, exports, availability in current checkout and integration pending. Reuse masters; do not regenerate."
+        "status": "Eight earlier review concepts retained and semantic aliases mapped to current master library. Current 142-record source inventory verified by hash and dimensions; not an approved production export library.",
+        "inventory20261218": {
+          "records": 142,
+          "distinctHashes": 139,
+          "exactDuplicates": 3,
+          "previousMasterRecords": 58,
+          "previousMastersHashMatched": 58,
+          "gameSourceRecords": 84,
+          "gameFolders": 12,
+          "sourceRegistry": "Private V02 registry; verified uploaded checksum and parent",
+          "productionAcceptance": "Unverified; rights, individual selection, derivative exports, responsive checks, integration and founder acceptance pending",
+          "alternatePolicy": "Keep distinct variants and exact originals; process canonical exact hash only; check measured dimensions rather than prompt designation."
+        }
       }
     },
     "masterBlueprintRequirements": {
@@ -758,6 +778,13 @@
         ]
       }
     ],
-    "sourceEvidenceVersion": "Private blueprint Sections 13–15 now include historical development evidence, game visual acceptance and original artwork register. Private files and hashes remain outside public repository."
+    "sourceEvidenceVersion": "Private blueprint Sections 13–16 record historical development evidence, game visual acceptance, original artwork, and reconciled source inventory. The current private V02 registry is verified by checksum. Private files, links and new hashes stay outside public repository.",
+    "catalogueReconciliation": {
+      "historicalTitles": 12,
+      "matchingArtFolders": 12,
+      "existingPlayableOrPrototypeRooms": 4,
+      "additionalArtOnlyTitles": 8,
+      "scope": "Existing private simulated rooms and free score arcade only; historical catalogue not authority for new engines. Fifteen-title recollection not evidenced by reviewed V2 workbook."
+    }
   }
 }
