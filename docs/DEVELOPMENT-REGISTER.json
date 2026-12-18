@@ -73,16 +73,34 @@
     {
       "id": "G0-02",
       "title": "Full application browser, network and operational acceptance",
-      "status": "pending",
-      "evidence": "Existing local-release and baseline checklists; no full current browser acceptance recorded",
+      "status": "verified",
+      "evidence": "2026-12-17: pinned 50b7ee13f31e0d98e0ce6f8a93093d51fc35d00e; first graphical Chromium run 34 passed / 1 failed (360px roulette page overflow, 568px). Scoped independent floor CSS correction; complete rerun 36/36 passed, 100 HTTP responses, 0 external attempts, 0 uncaught exceptions, 0 unexpected HTTP errors; 320/360/768px roulette layout fit and local board scrolling regression check. Existing 43/43 tests, build, compiled smoke, quiet lint still pass. Synthetic in-memory fixtures only; owner-local release acceptance tracked separately in G0-03. See baseline evidence append.",
       "paths": [
+        "independent-web/floor.css",
+        "scripts/browser-acceptance.py",
         "docs/LOCAL-RELEASE.md",
         "docs/INDEPENDENT-BASELINE-2026-12-17.md"
       ],
-      "next": "Verify actual app on desktop/mobile, same-origin network and account controls with synthetic accounts only.",
+      "next": "Preserve scope; use optional browser acceptance harness to check regressions after relevant changes. Proceed to S04-02; owner-local release and integration require G0-03.",
       "requiresVerified": [
         "G0-01"
       ]
+    },
+    {
+      "id": "G0-03",
+      "title": "Owner-local installation, artwork and operational release acceptance",
+      "status": "pending",
+      "evidence": "Previously open owner-local component of G0-02 / local release checklist; synthetic browser run does not verify owner data, art rights/import, device touch, offline backup or restore. No owner data or files were accessed.",
+      "paths": [
+        "docs/LOCAL-RELEASE.md",
+        "docs/INDEPENDENT-BASELINE-2026-12-17.md",
+        "independent/backup.mjs"
+      ],
+      "requiresVerified": [
+        "G0-01",
+        "G0-02"
+      ],
+      "next": "Owner verifies the current branch in existing local checkout, with authorized artwork and real-device navigation, and performs private backup/restore validation in a disposable copy following LOCAL-RELEASE. Record outcome; do not upload artwork, real records or secrets. Preserve this existing integration gate."
     },
     {
       "id": "PS-01",
@@ -225,6 +243,7 @@
       "requiresVerified": [
         "G0-01",
         "G0-02",
+        "G0-03",
         "S04-07"
       ]
     },

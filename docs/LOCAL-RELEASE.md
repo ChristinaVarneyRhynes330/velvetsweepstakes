@@ -19,4 +19,14 @@ No real-value features. No public registration, production hosting, independent 
 
 
 ## Visual experience update
-Independent floor includes image-led room cards, original local artwork when imported, deterministic decorative CSS fallbacks, search and category filters, responsive navigation, immersive room headers and a separate Sapphire Reef target-practice arcade. The arcade has no coin stake, returns or wallet integration. Existing slot/table game mathematics and server-side protection checks are unchanged. Only one slot title is playable; additional slots and a casino-style fish table are not implemented. This design has not been rendered or browser-tested in the assistant environment. Import the original artwork, verify, and check the local UI before acceptance.
+Independent floor includes image-led room cards, original local artwork when imported, deterministic decorative CSS fallbacks, search and category filters, responsive navigation, immersive room headers and a separate Sapphire Reef target-practice arcade. The arcade has no coin stake, returns or wallet integration. Existing slot/table game mathematics and server-side protection checks are unchanged. Only one slot title is playable; additional slots and a casino-style fish table are not implemented. The actual built app was rendered and browser-tested with synthetic accounts on 2026-12-17; see the 36/36 G0-02 results and documented roulette correction in the baseline evidence. Original owner-local artwork, physical-device/touch and operational acceptance are not verified; see G0-03.
+
+## Optional repeatable graphical regression check
+
+After a fresh independent build, from the repository root, use an existing separate Python environment with Playwright installed and its Chromium browser available:
+
+```powershell
+python scripts/browser-acceptance.py
+```
+
+If using a compatible existing Chromium binary instead of Playwright-managed Chromium, optionally set `AURUM_CHROMIUM_EXECUTABLE` to its full path. No Python/browser dependency is necessary to run the app itself. The harness starts its own loopback-only service on an ephemeral port, provisions only synthetic in-memory records, and writes screenshots plus JSON evidence to a temporary directory (or a directory specified with `--report-dir`). Do not point it at a live installation or commit/export private or generated data. A failed check exits nonzero. This is not a full physical-device, accessibility, security or fairness certification. Owner-local G0-03 acceptance remains open; do not downgrade that gate merely because the synthetic checks passed.
