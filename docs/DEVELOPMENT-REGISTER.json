@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "primaryBranch": "development/independent-foundation",
-  "reconciledThrough": "b7ad81c3d5c77199c31d73eed9c7ebf38493549a",
+  "reconciledThrough": "c8197613a66f0dd4dcc305d4f49cda159b3f3ab6",
   "updated": "2026-12-18",
   "tasks": [
     {
@@ -185,27 +185,29 @@
     {
       "id": "S04-03",
       "title": "Original cinematic artwork and final visual direction",
-      "status": "pending",
-      "evidence": "Private blueprint Sections 15–16: eight original review concepts retained and 58 master library records hash-matched with prior registry. Original brand, world, interface, wardrobe, hair and accessory studies collected. Production acceptance, rights, final exports and integration remain open.",
+      "status": "verified",
+      "evidence": "2026-12-18: isolated private-preview art-source gate only. Founder previously approved original design direction and directed existing artwork into private development. Seven selected registered PNG masters (AUR-M-051 through AUR-M-056 and AUR-M-058) matched V02 registry SHA-256 exactly; seven WebP derivatives made without new generation or source alteration, alpha retained in gown and logo; 1,746,928 bytes total. Private runtime pack readback matched upload checksum, retained in owner-only master folder, provenance kept private. All seven runtime routes returned exact bytes and MIME; unlisted paths and private manifest blocked. No commercial/public-use license certification, typography approval or final browser/visual approval inferred; these remain owner-local G0-03 and S04-07 gates.",
       "paths": [
         "docs/PERSONA-STUDIO-PREVIEW.md",
         "independent-web/persona-preview/studio.css"
       ],
-      "next": "Reuse existing masters via private V02 registry, match correct source version/hash, verify rights and prepare only necessary derivatives. No repeat generation absent documented gap."
+      "next": "Preserve private master/derivative provenance and owner-only package. No regeneration. Final owner visual review, licensed fonts if desired, public/commercial rights and owner-local installation are still open; do not publish asset files."
     },
     {
       "id": "S04-04",
       "title": "Cinematic arrival and navigation into existing atelier",
-      "status": "pending",
+      "status": "implemented",
       "requires": [
         "S04-02"
       ],
-      "evidence": "Sprint 04 plan; not present in existing entry point",
+      "evidence": "2026-12-18: extended isolated preview entry with vessel arrival, gateway, direct Atelier and Salon bypass, exit/reopen, fixed local artwork and keyboard heading focus. Existing draft module remains the authority; sign-in and account host not introduced. Node DOM-event contract checks passed; actual browser acceptance pending S04-07.",
       "paths": [
-        "independent-web/persona-preview/index.html",
-        "independent-web/persona-preview/preview.mjs"
+        "independent-web/persona-preview/preview.mjs",
+        "independent-web/persona-preview/studio.mjs",
+        "independent-web/persona-preview/studio.css",
+        "independent/persona-journey.test.mjs"
       ],
-      "next": "Before scene work, map the existing normal/skip/return/error paths, including immediately usable sign-in and static bypass. Build arrival as a separate scene; do not replace the persona logic.",
+      "next": "Run actual graphical acceptance at S04-07; host login/static return decision remains INT-01. No mandatory intro or sound.",
       "requiresVerified": [
         "S04-03"
       ]
@@ -213,14 +215,15 @@
     {
       "id": "S04-05",
       "title": "Immersive Persona Atelier and editorial reveal",
-      "status": "pending",
+      "status": "implemented",
       "requires": [],
-      "evidence": "Text preview exists; immersive scene and distinct reveal not implemented",
+      "evidence": "2026-12-18: extended existing five-field studio with mirrored atelier scene, optical-glass material styling, original gown as explicitly labeled design reference, separate editorial reveal on nonempty valid draft, edit/clear/skip and focus preserved. Existing normalization and validation unchanged. Node DOM-event contract checks passed; actual rendered QA pending S04-07.",
       "paths": [
         "independent-web/persona-preview/studio.mjs",
-        "independent-web/persona-preview/studio.css"
+        "independent-web/persona-preview/studio.css",
+        "independent/persona-journey.test.mjs"
       ],
-      "next": "Extend PS-02 and S04-01 with scoped artwork, transitions, and reveal.",
+      "next": "Inspect actual visual results and responsive art crops, contrast and screen-reader behavior in S04-07. Preserve existing normalized draft.",
       "requiresVerified": [
         "S04-03"
       ]
@@ -228,13 +231,15 @@
     {
       "id": "S04-06",
       "title": "Creative Salon experience beyond placeholder; connected preview navigation",
-      "status": "pending",
+      "status": "implemented",
       "requires": [],
-      "evidence": "Current salon placeholder only",
+      "evidence": "2026-12-18: replaced salon placeholder with Grand Salon and Oceanic Gallery scene navigation, optional persona create/edit, retained draft while returning, direct exit and fresh arrival. Non-wagering, local-only, no persistence or sharing; no room/game or account route introduced in isolated preview. Node DOM-event contract checks passed; actual browser and host integration pending.",
       "paths": [
-        "independent-web/persona-preview/studio.mjs"
+        "independent-web/persona-preview/studio.mjs",
+        "independent-web/persona-preview/studio.css",
+        "independent/persona-journey.test.mjs"
       ],
-      "next": "Extend placeholder with approved local creative interactions; preserve independent non-wagering option, explicit optional room route and direct exit. No publishing or reward mechanics.",
+      "next": "Run S04-07; actual eventual room/host return is separately gated INT-01, not a new game.",
       "requiresVerified": [
         "S04-03"
       ]
@@ -248,11 +253,13 @@
         "S04-05",
         "S04-06"
       ],
-      "evidence": "docs/PERSONA-STUDIO-PREVIEW.md browser checks pending; prior Chromium unavailable",
+      "evidence": "2026-12-18: all independent Node tests 50/50 (46 baseline + 4 DOM-event journey contract tests); actual seven art files served exact bytes; syntax checks passed. Added optional isolated browser harness for 360/768/1440 px, actual art, interaction, touch/keyboard, reduced motion and local privacy. Chromium launch attempted twice; executable unavailable (system wrapper and Playwright cache). Real browser layout, screen reader, contrast, owner review, full-build/lint and CI are NOT verified.",
       "paths": [
-        "docs/PERSONA-STUDIO-PREVIEW.md"
+        "docs/PERSONA-STUDIO-PREVIEW.md",
+        "scripts/persona-preview-acceptance.py",
+        "independent/persona-journey.test.mjs"
       ],
-      "next": "Verify at 360/768/1440px, keyboard/touch, focus, reduced motion, privacy, no external calls; record evidence."
+      "next": "Use owner-local preview or an available actual Chromium executable. Execute harness, inspect screenshots/contrast and keyboard/screen-reader behavior, record owner approval and fix named defects only. Integration remains gated."
     },
     {
       "id": "INT-01",

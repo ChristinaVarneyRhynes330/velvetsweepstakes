@@ -58,3 +58,19 @@ Node v24.24.0: 43/43 tests passed; 39 existing, 3 studio state cases, 1 preview 
 - [ ] Founder approves language and creative direction before final original art production.
 
 No real-value activity, payment, prize, redemption or public deployment is included.
+
+## Implemented private cinematic journey (2026-12-18)
+
+The earlier low-fidelity experience description above is historical. The isolated entry now opens the vessel arrival scene, proceeds through the Crystal Gateway or directly to the existing Persona Atelier, and offers immediate skip to the Grand Salon. The original optional five-field validated form and live editorial remain. Valid nonempty continue opens the distinct editorial reveal; empty continue goes to the salon. Edit retains the in-memory draft, skip clears it (even invalid), clear resets, exit clears, return to arrival starts fresh. Grand Salon and Oceanic Gallery are connected non-wagering scenes. No account, sign-in simulation, game route, database, paid service, external request, publishing, audio or host integration was added. Any actual host navigation remains gated.
+
+Seven original registered PNG masters were hash-verified, and the corresponding WebP runtime files were derived without changing the masters. The private ZIP contains the exact relative .aurum-private-art/persona/ paths, private provenance and install notes; obtain it from the owner's existing private image folder. Extract into the repository root after comparing any existing files. Git ignores the folder; do not commit the pack. All seven files total 1,746,928 bytes; arrival and identity alone total 291,366 bytes, below the initial-image budget. The artwork is for private preview only. Final commercial/public-use rights, chosen licensed fonts, owner-local acceptance and visual signoff are open. The studio uses system typography until a font is explicitly reviewed; the illustration is a labeled couture reference, never an invented persona portrait.
+
+**S04 implementation evidence:** 46/46 pre-change Node tests; 50/50 after change including four new DOM-event contract tests. Actual loopback HTTP checks matched every WebP derivative byte-for-byte; private manifest, directories, unknown routes and unrelated API denied. Node syntax and Python compile checks passed. DOM-event tests do not establish browser layout, contrast, or assistive-technology acceptance.
+
+**Next acceptance:** with the private pack installed and an available existing Playwright/Chromium environment, run the additional isolated graphical harness:
+
+```powershell
+python scripts/persona-preview-acceptance.py
+```
+
+Optional AURUM_CHROMIUM_EXECUTABLE points to an existing Chromium executable. The harness launches a temporary loopback preview and stores synthetic-only screenshots in ignored .aurum-private-art/qa/. Inspect all scenes at 360/768/1440 px, high contrast, reduced motion, keyboard and physical touch, screen reader and owner art approval; do not infer visual acceptance from DOM-event tests. Browser launch was attempted in the development workspace but neither system Chromium wrapper target nor Playwright browser binary was installed; S04-07 remains pending. No new runtime dependencies.
