@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "primaryBranch": "development/independent-foundation",
-  "reconciledThrough": "e8fabfa2727e9fe026479a1038ed06727a0b2ff7",
+  "reconciledThrough": "b7ad81c3d5c77199c31d73eed9c7ebf38493549a",
   "updated": "2026-12-18",
   "tasks": [
     {
@@ -172,13 +172,15 @@
     {
       "id": "S04-02",
       "title": "Allowlisted local art/font support for persona preview",
-      "status": "pending",
-      "evidence": "Current preview CSP blocks images/fonts; identified but not implemented",
+      "status": "verified",
+      "evidence": "2026-12-18: pinned b7ad81c3d5c77199c31d73eed9c7ebf38493549a; actual preview server blocked images/fonts before this change. Fixed exact routes for seven optional WebP scene/identity derivatives and two WOFF2 slots in ignored private directory, type/size checks and symlink rejection; maintained loopback GET-only, no connections/forms/external sources. Node v24.24.0 disposable source snapshot: baseline 43/43, targeted suite 4/4, full independent tests 46/46; syntax checks passed. Synthetic fixtures only; no actual artwork, font choice, visual/browser or CI approval. Restored five missing pending GV task path lists to make preflight valid; no GV status changes.",
       "paths": [
         "independent/persona-preview-server.mjs",
-        "independent/persona-preview-server.test.mjs"
+        "independent/persona-preview-server.test.mjs",
+        ".gitignore",
+        "docs/PERSONA-STUDIO-PREVIEW.md"
       ],
-      "next": "Review exact needed local assets, extend only allowlisted types/paths and regression tests; keep external network blocked."
+      "next": "Preserve boundary. S04-03: use existing master assets and private V02 register for approved derivatives, rights and final visual direction; actual sources not copied into the public repo. Then S04-04/05/06 and S04-07; flagship visual work follows GV gates. No new artwork generation without a documented gap."
     },
     {
       "id": "S04-03",
@@ -406,7 +408,11 @@
         "GV-01"
       ],
       "evidence": "2026-12-18: shared interface and game-specific concept boards already present in private source inventory; material, component states, readable labels and accessible local runtime specification not yet accepted.",
-      "paths": [],
+      "paths": [
+        "independent-web/Floor.jsx",
+        "independent-web/floor.css",
+        "independent-web/local-games.mjs"
+      ],
       "next": "After GV-01 verified, reuse existing boards/S04-01/S04-03 and approve state matrix. No new concept boards unless a documented gap exists."
     },
     {
@@ -417,7 +423,10 @@
         "GV-02"
       ],
       "evidence": "2026-12-18: original source art for twelve historical game concepts already inventoried. Proposed flagship scene, cover, frame, symbol and effect candidates identified; all game sources are RGB without alpha. Modular export, exact engine-symbol alignment, rights, and owner review remain pending.",
-      "paths": [],
+      "paths": [
+        "docs/DEVELOPMENT-REGISTER.json",
+        "independent-web/local-games.mjs"
+      ],
       "next": "After GV-02 verified, derive only approved missing responsive/modular exports; record private source ID, version, derivative hash, rights and review. Preserve rules and use programmatic functional labels."
     },
     {
@@ -429,7 +438,11 @@
         "S04-02"
       ],
       "evidence": "Private master blueprint Section 14, GV.04; not yet executed",
-      "paths": [],
+      "paths": [
+        "independent-web/Floor.jsx",
+        "independent-web/floor.css",
+        "independent-web/local-games.mjs"
+      ],
       "next": "Preserve existing simulation engine, controls and fallback; scoped diff and screenshots."
     },
     {
@@ -440,7 +453,10 @@
         "GV-04"
       ],
       "evidence": "Private master blueprint Section 14, GV.05; not yet executed",
-      "paths": [],
+      "paths": [
+        "scripts/browser-acceptance.py",
+        "independent/asset-independence.test.mjs"
+      ],
       "next": "Verify result clarity, accessibility, responsive layouts, network and existing regression checks; founder signoff."
     },
     {
@@ -451,7 +467,12 @@
         "GV-05"
       ],
       "evidence": "Private master blueprint Section 14, GV.06; not yet executed",
-      "paths": [],
+      "paths": [
+        "independent-web/Floor.jsx",
+        "independent-web/FishArcade.jsx",
+        "independent-web/floor.css",
+        "independent-web/local-games.mjs"
+      ],
       "next": "Repeat per-room audit, manifest and acceptance; no new engine or commercial scope."
     }
   ],

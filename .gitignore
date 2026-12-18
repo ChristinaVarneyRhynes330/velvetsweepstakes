@@ -7,3 +7,6 @@ build/
 
 # Independent local database; never commit player records.
 .independent-data/
+
+# Owner-approved AURUM visual derivatives; never commit private artwork or fonts.
+.aurum-private-art/
