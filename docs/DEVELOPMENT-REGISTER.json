@@ -5,6 +5,17 @@
   "updated": "2026-12-17",
   "tasks": [
     {
+      "id": "PLAN-01",
+      "title": "Reconcile supplied governing plans, prior decisions and current branch evidence",
+      "status": "verified",
+      "evidence": "2026-12-17: compared six founder-supplied planning exports (two trackers byte-identical), private master document through Section 12, available relevant prior chat excerpts, current canonical head 5268fbb9ebb5e6a7df01211d82783bcd218ab61c and repository evidence. Recovered three distinct embedded concept references (two repeated across workbook revisions). Historical plans mapped as references, not new implementation authority. See sourceReconciliation.",
+      "paths": [
+        "docs/DEVELOPMENT-REGISTER.json",
+        "docs/DEVELOPMENT-CONTROL.md"
+      ],
+      "next": "Do not recreate the archive, concept boards or completed technical work. On receipt of further source documents, compare and update this same register with evidence; never publish private originals."
+    },
+    {
       "id": "FOUND-01",
       "title": "Independent local transactional storage and simulated game domain",
       "status": "implemented",
@@ -103,6 +114,17 @@
       "next": "Owner verifies the current branch in existing local checkout, with authorized artwork and real-device navigation, and performs private backup/restore validation in a disposable copy following LOCAL-RELEASE. Record outcome; do not upload artwork, real records or secrets. Preserve this existing integration gate."
     },
     {
+      "id": "G0-04",
+      "title": "Resolve failed remote independent CI verification",
+      "status": "pending",
+      "evidence": "Latest run 50194120408 on 5268fbb9ebb5e6a7df01211d82783bcd218ab61c completed failure; verify job 154798633050 had no step data and log retrieval returned 404 BlobNotFound. Earlier local tests remain valid for their pinned revision; CI has not passed.",
+      "paths": [
+        ".github/workflows/independent-check.yml",
+        "docs/INDEPENDENT-BASELINE-2026-12-17.md"
+      ],
+      "next": "Investigate accessible workflow/runner evidence and record exact failure; correct only proven defects. Do not repeatedly rerun without a reason or infer CI passed from local checks."
+    },
+    {
       "id": "PS-01",
       "title": "Fictional persona draft and validation",
       "status": "implemented",
@@ -162,12 +184,12 @@
       "id": "S04-03",
       "title": "Original cinematic artwork and final visual direction",
       "status": "pending",
-      "evidence": "No original final artwork verified in persona preview; founder approval pending per preview doc",
+      "evidence": "No original final artwork verified in persona preview; founder approval pending per preview doc; 2026-12-17 founder-supplied planning archive contains three visually inspected composite reference boards, but these are older concept direction, not approved final salon/atelier art or production exports. Final naming/visual direction, art rights and review remain open. See sourceReconciliation.",
       "paths": [
         "docs/PERSONA-STUDIO-PREVIEW.md",
         "independent-web/persona-preview/studio.css"
       ],
-      "next": "Recover existing approved source artwork/brief first; seek founder approval where creative choices remain open; no paid assets."
+      "next": "Review the recovered private concept boards and current master blueprint; reconcile earlier and current visual directions and approve first salon/atelier art brief, typography, palette, names, copy, contrast and source/rights. Inventory and reuse prior artwork; produce only demonstrably missing approved assets. No paid assets."
     },
     {
       "id": "S04-04",
@@ -181,7 +203,7 @@
         "independent-web/persona-preview/index.html",
         "independent-web/persona-preview/preview.mjs"
       ],
-      "next": "Build arrival as a separate scene; no replacement of persona logic.",
+      "next": "Before scene work, map the existing normal/skip/return/error paths, including immediately usable sign-in and static bypass. Build arrival as a separate scene; do not replace the persona logic.",
       "requiresVerified": [
         "S04-03"
       ]
@@ -210,7 +232,7 @@
       "paths": [
         "independent-web/persona-preview/studio.mjs"
       ],
-      "next": "Extend placeholder with approved local creative interactions; no publishing or reward mechanics.",
+      "next": "Extend placeholder with approved local creative interactions; preserve independent non-wagering option, explicit optional room route and direct exit. No publishing or reward mechanics.",
       "requiresVerified": [
         "S04-03"
       ]
@@ -239,7 +261,7 @@
         "independent-web/main.jsx",
         "independent-web/persona-preview/studio.mjs"
       ],
-      "next": "After baseline and preview approval, mount in authorized player view; preserve account change and logout disposal.",
+      "next": "After baseline and preview approval, mount in authorized player view; preserve account change and logout disposal. Review ordinary player, operator, return/skip, account change and logout routes. Retain the existing accounts, authorization, wallets and game behavior.",
       "requiresVerified": [
         "G0-01",
         "G0-02",
@@ -248,15 +270,396 @@
       ]
     },
     {
+      "id": "INT-02",
+      "title": "Complete and verify creative experience settings and accessible host states",
+      "status": "pending",
+      "evidence": "Master blueprint requires sound opt-in, independent atmosphere/interface controls where sound exists, reduced motion/static mode and high contrast. Existing session/reminder controls and reduced-motion behavior partially verified by G0-02; creative settings and host integration not accepted.",
+      "paths": [
+        "independent-web/main.jsx",
+        "independent-web/floor.css",
+        "docs/PERSONA-STUDIO-PREVIEW.md"
+      ],
+      "next": "Inspect existing preferences and accessible states before extending; do not duplicate controls. Verify no automatic audio/intro and equivalent silent/static paths, contrast and keyboard/touch.",
+      "requiresVerified": [
+        "INT-01"
+      ]
+    },
+    {
+      "id": "INT-03",
+      "title": "Integrated private MVP regression and acceptance",
+      "status": "pending",
+      "evidence": "Master blueprint integrated acceptance remains pending; 43 domain and 36 host browser checks are baseline results only. After integration, verify combined host and isolated creative behaviors, privacy, accessibility, asset rights and owner acceptance.",
+      "paths": [
+        "scripts/browser-acceptance.py",
+        "docs/LOCAL-RELEASE.md",
+        "docs/PERSONA-STUDIO-PREVIEW.md"
+      ],
+      "next": "Test actual integrated application and user-visible arrival/skip/return/exit; review screen reader, physical touch, reduced motion, isolation, no coupling, role/eligibility and no external requests. Record approval and limitations.",
+      "requiresVerified": [
+        "INT-01",
+        "INT-02"
+      ]
+    },
+    {
+      "id": "G3-01",
+      "title": "Private adult usability validation and next-milestone decision",
+      "status": "pending",
+      "evidence": "Master blueprint private formative validation, consent, task completion, candid feedback and decision criteria are planning requirements; no such sessions verified.",
+      "paths": [
+        "docs/LOCAL-RELEASE.md",
+        "docs/DEVELOPMENT-CONTROL.md"
+      ],
+      "next": "After integrated acceptance, agree local consenting tester procedure; evaluate non-wagering journeys, ease of exit, usability, feedback and risk; record anonymized results and founder decision. No deployment.",
+      "requiresVerified": [
+        "G0-03",
+        "INT-03"
+      ]
+    },
+    {
       "id": "FUT-01",
-      "title": "Community showcases or public/redeemable functionality",
+      "title": "Conditional shared gallery, community and creative recognition",
       "status": "blocked",
-      "evidence": "Privacy and release scope; not approved for public deployment or real-value functions",
+      "evidence": "Privacy and release scope; not approved for public deployment or real-value functions; current master blueprint expansion gate requires private user validation and separate privacy/moderation approval.",
       "paths": [
         "docs/LOCAL-RELEASE.md",
         "docs/PERSONA-STUDIO-PREVIEW.md"
       ],
-      "next": "Separate owner decision and applicable legal/privacy/security review before work."
+      "next": "After G3 validation and explicit owner decision, separately scope consent, privacy, moderation, reporting, blocking, removal and non-financial recognition; no public release or stake/reward/odds coupling.",
+      "requiresVerified": [
+        "G3-01"
+      ]
+    },
+    {
+      "id": "FUT-02",
+      "title": "Conditional private saved persona, wardrobe and editorial export",
+      "status": "blocked",
+      "evidence": "Master blueprint later private milestone; current private draft is intentionally disposable. No saved profile, wardrobe production or export acceptance established.",
+      "paths": [
+        "docs/PERSONA-STUDIO-PREVIEW.md"
+      ],
+      "next": "Only after private user validation and owner-approved scope, investigate existing source and separately scope account-owned persistence, deletion, attribution, authorized assets and private export.",
+      "requiresVerified": [
+        "G3-01"
+      ]
+    },
+    {
+      "id": "FUT-03",
+      "title": "Older candidate room collection and shared-engine expansion",
+      "status": "blocked",
+      "evidence": "Earlier private production plan has a larger proposed room collection and additional mechanics; current master blueprint intentionally limits initial release to existing rooms and creative experience. Current game code and verified synthetic checks must not be replaced on the strength of older proposed changes.",
+      "paths": [
+        "docs/INDEPENDENT-MIGRATION.md",
+        "docs/DEVELOPMENT-REGISTER.json"
+      ],
+      "next": "Preserve prior candidate requirements as archive, not active scope. If founder approves later additions, audit existing code/rules and versioning, exact original art/rules and test plan before any implementation.",
+      "requiresVerified": [
+        "G3-01"
+      ]
+    },
+    {
+      "id": "FUT-04",
+      "title": "Earlier installable application and offline device design proposal",
+      "status": "blocked",
+      "evidence": "Earlier private planning included device installation, cache/version safety and offline restrictions; current master blueprint did not approve this as initial creative experience scope. Physical device acceptance remains G0-03/INT-03.",
+      "paths": [
+        "docs/LOCAL-RELEASE.md",
+        "docs/DEVELOPMENT-REGISTER.json"
+      ],
+      "next": "Keep as candidate backlog until separately approved; map any existing implementation first. No offline authoritative live play, no public hosting, no cache of sensitive account data.",
+      "requiresVerified": [
+        "G3-01"
+      ]
+    },
+    {
+      "id": "FUT-05",
+      "title": "Separate commercialization gate — no implementation authorization",
+      "status": "blocked",
+      "evidence": "Current and earlier governing plans retain hard hold on commercial functionality, real-value features and public deployment. No approvals established.",
+      "paths": [
+        "docs/LOCAL-RELEASE.md",
+        "docs/DEVELOPMENT-CONTROL.md"
+      ],
+      "next": "Owner decision and applicable independent legal, security/privacy and operational approvals, then separate authorized scope. Do not build payments, redemption, real prizes or public service under private MVP."
     }
-  ]
+  ],
+  "sourceReconciliation": {
+    "date": "2026-12-17",
+    "inspectedHead": "5268fbb9ebb5e6a7df01211d82783bcd218ab61c",
+    "boundary": "Private founder source documents and artwork remain outside this public repository. This is a requirement-ID and evidence index only, not an approval, comprehensive copy, or new checklist.",
+    "sourcePrecedence": "Current AURUM master blueprint (through Section 12) governs private MVP scope with canonical branch evidence; older proposed production workbook releases and tracker are preserved as historical reference. Their ID namespaces must not be confused with current register IDs. No previous approval inferred from planning.",
+    "sourceInventory": [
+      {
+        "source": "Earlier production workbook",
+        "role": "historical planning",
+        "taskCount": 101,
+        "assetCount": 42,
+        "qaCount": 37,
+        "boards": 2
+      },
+      {
+        "source": "Revised V2 production workbook and V2 release plan",
+        "role": "historical proposed scope, archive intact",
+        "taskCount": 136,
+        "privateTaskCount": 126,
+        "commercialTaskCount": 10,
+        "assetCount": 64,
+        "qaCount": 53,
+        "decisionCount": 14,
+        "riskCount": 18,
+        "boards": 3
+      },
+      {
+        "source": "Two tracker exports",
+        "role": "one duplicate byte-identical tracker, not two workstreams",
+        "taskCount": 50
+      },
+      {
+        "source": "AURUM master blueprint (founder export and private current document)",
+        "role": "current product scope, historical evidence through Section 12"
+      },
+      {
+        "source": "Relevant prior-chat excerpts",
+        "role": "confirmed overall creative direction, proposed earlier concepts and delivery constraints; separate full original design/engine/device dossiers were referenced but not located in this review"
+      }
+    ],
+    "existingArtwork": {
+      "source": "Private V2 workbook / Visual Boards worksheet",
+      "uniqueEmbeddedPngs": 3,
+      "dimensions": "1536 x 1024 each",
+      "verifiedDuplicateAcrossWorkbooks": 2,
+      "classification": "Visually inspected reference composites; original production exports, rights and approval not verified. Do not regenerate these boards.",
+      "references": [
+        {
+          "cell": "B7",
+          "assetId": "A05",
+          "sha256": "53f5c01e31304bdf8ba6e66fad4040a1427ff10b4d72f763c9b0b321165ad865"
+        },
+        {
+          "cell": "B46",
+          "assetId": "A06",
+          "sha256": "d91e3c5fc52b223c82ab9bf3c02c9b6c50097ef26054cb3f44fe895209e35d3c"
+        },
+        {
+          "cell": "B85",
+          "assetId": "A11",
+          "sha256": "8963527da71130e2296c94da6f1eff85b5a055059cfec89bb1599252d17a6f6d"
+        }
+      ],
+      "legacyRoomArt": "Three existing room image references and explicit one-time importer preserved (FOUND-04); binary source availability, rights and owner-local import not confirmed. No new salon/atelier production artwork found. Review existing private source before generation."
+    },
+    "masterBlueprintRequirements": {
+      "G0.01": [
+        "PLAN-01"
+      ],
+      "G0.02": [
+        "G0-03"
+      ],
+      "G0.03": [
+        "G0-01"
+      ],
+      "G0.04": [
+        "G0-01"
+      ],
+      "G0.05": [
+        "FOUND-04",
+        "G0-01",
+        "G0-02"
+      ],
+      "G0.06": [
+        "PLAN-01",
+        "G0-02",
+        "G0-03"
+      ],
+      "G1.01": [
+        "S04-03"
+      ],
+      "G1.02": [
+        "PS-02",
+        "S04-04",
+        "S04-06",
+        "INT-01"
+      ],
+      "G1.03": [
+        "S04-01",
+        "S04-03"
+      ],
+      "G1.04": [
+        "S04-03"
+      ],
+      "G1.05": [
+        "S04-03",
+        "S04-07",
+        "INT-03"
+      ],
+      "G1.06": [
+        "S04-03",
+        "INT-03"
+      ],
+      "G2.01": [
+        "PS-01"
+      ],
+      "G2.02": [
+        "PS-02",
+        "S04-07"
+      ],
+      "G2.03": [
+        "INT-01"
+      ],
+      "G2.04": [
+        "PS-03",
+        "S04-06",
+        "INT-01"
+      ],
+      "G2.05": [
+        "PS-03",
+        "S04-07",
+        "INT-01",
+        "INT-03"
+      ],
+      "G2.06": [
+        "S04-07",
+        "INT-03"
+      ],
+      "G2.07": [
+        "S04-02",
+        "S04-03",
+        "S04-07",
+        "INT-01"
+      ],
+      "G2.08": [
+        "INT-03"
+      ],
+      "G3.01": [
+        "G3-01"
+      ],
+      "G3.02": [
+        "G3-01"
+      ],
+      "G3.03": [
+        "G3-01"
+      ],
+      "G3.04": [
+        "G3-01"
+      ],
+      "G3.05": [
+        "G3-01"
+      ],
+      "G4.01": [
+        "FUT-02"
+      ],
+      "G4.02": [
+        "FUT-02"
+      ],
+      "G4.03": [
+        "FUT-01"
+      ],
+      "G4.04": [
+        "FUT-01"
+      ],
+      "G4.05": [
+        "FUT-03"
+      ],
+      "G5.01": [
+        "FUT-05"
+      ],
+      "G5.02": [
+        "FUT-05"
+      ],
+      "G5.03": [
+        "FUT-05"
+      ],
+      "G5.04": [
+        "FUT-05"
+      ],
+      "G5.05": [
+        "FUT-05"
+      ],
+      "G5.06": [
+        "FUT-05"
+      ]
+    },
+    "legacyV2Groups": [
+      {
+        "ids": "P0-01–P0-08",
+        "relation": "decision scope review; old product/catalog decisions archived; current S04-03 approval not implied",
+        "mappedTo": [
+          "S04-03",
+          "FUT-03",
+          "FUT-04",
+          "FUT-05"
+        ]
+      },
+      {
+        "ids": "P1-01–P1-13",
+        "relation": "audit, backup, build, design, rights and operational proof map partially; broader old catalog/device/market scope archived",
+        "mappedTo": [
+          "PLAN-01",
+          "G0-01",
+          "G0-02",
+          "G0-03",
+          "S04-03",
+          "FUT-03",
+          "FUT-04",
+          "FUT-05"
+        ]
+      },
+      {
+        "ids": "P2-01–P2-20",
+        "relation": "existing foundations/features preserved; broader proposed shared UI/engines/install changes are not automatically accepted or authorized",
+        "mappedTo": [
+          "FOUND-01",
+          "FOUND-02",
+          "FOUND-03",
+          "FOUND-04",
+          "S04-01",
+          "S04-02",
+          "INT-02",
+          "FUT-03",
+          "FUT-04"
+        ]
+      },
+      {
+        "ids": "G01-01–G12-05 (five tasks per title)",
+        "relation": "old candidate catalog/rules/assets, not current twelve-room commitment; retain implemented rooms and free arcade; no old task completion inferred",
+        "mappedTo": [
+          "FOUND-01",
+          "FOUND-03",
+          "G0-02",
+          "S04-03",
+          "FUT-03"
+        ]
+      },
+      {
+        "ids": "P4-01–P4-17",
+        "relation": "reusable QA/safety evidence and remaining acceptance; expanded old room/device QA blocked with scope",
+        "mappedTo": [
+          "G0-01",
+          "G0-02",
+          "G0-03",
+          "G0-04",
+          "S04-07",
+          "INT-03",
+          "FUT-03",
+          "FUT-04"
+        ]
+      },
+      {
+        "ids": "P5-01–P5-08",
+        "relation": "retain private acceptance/review principles; current private MVP validation is not a twelve-room release",
+        "mappedTo": [
+          "G0-03",
+          "INT-03",
+          "G3-01"
+        ]
+      },
+      {
+        "ids": "C-01–C-10",
+        "relation": "commercial hold preserved",
+        "mappedTo": [
+          "FUT-05"
+        ]
+      }
+    ],
+    "sourceEvidenceVersion": "No modification of private originals; current branch G0 evidence is newer than document Section 12. Links to private originals and commercially sensitive contents excluded."
+  }
 }
