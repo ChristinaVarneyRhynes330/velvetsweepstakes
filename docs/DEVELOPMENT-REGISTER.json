@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "primaryBranch": "development/independent-foundation",
   "reconciledThrough": "c059dca6f284d6ceae535a46e79cad81c14744cb",
-  "updated": "2026-12-17",
+  "updated": "2026-12-18",
   "tasks": [
     {
       "id": "PLAN-01",
@@ -184,12 +184,12 @@
       "id": "S04-03",
       "title": "Original cinematic artwork and final visual direction",
       "status": "pending",
-      "evidence": "No original final artwork verified in persona preview; founder approval pending per preview doc; 2026-12-17 founder-supplied planning archive contains three visually inspected composite reference boards, but these are older concept direction, not approved final salon/atelier art or production exports. Final naming/visual direction, art rights and review remain open. See sourceReconciliation.",
+      "evidence": "Private blueprint Section 15 records eight original AURUM review masters; historical Velvet Horizon boards are not current brand assets. Final production acceptance remains open.",
       "paths": [
         "docs/PERSONA-STUDIO-PREVIEW.md",
         "independent-web/persona-preview/studio.css"
       ],
-      "next": "Review the recovered private concept boards and current master blueprint; reconcile earlier and current visual directions and approve first salon/atelier art brief, typography, palette, names, copy, contrast and source/rights. Inventory and reuse prior artwork; produce only demonstrably missing approved assets. No paid assets."
+      "next": "Retrieve existing private masters by asset ID; verify hashes, rights, typography, responsive exports, contrast and founder acceptance. Produce only missing assets."
     },
     {
       "id": "S04-04",
@@ -380,13 +380,78 @@
         "docs/DEVELOPMENT-CONTROL.md"
       ],
       "next": "Owner decision and applicable independent legal, security/privacy and operational approvals, then separate authorized scope. Do not build payments, redemption, real prizes or public service under private MVP."
+    },
+    {
+      "id": "GV-01",
+      "title": "Audit existing room visuals and select flagship",
+      "status": "pending",
+      "requiresVerified": [],
+      "evidence": "Private master blueprint Section 14, GV.01; not yet executed",
+      "paths": [],
+      "next": "Inspect existing room sources, contracts, assets and tests; record founder selection and visual-only scope."
+    },
+    {
+      "id": "GV-02",
+      "title": "Shared game visual component and state specification",
+      "status": "pending",
+      "requiresVerified": [
+        "GV-01"
+      ],
+      "evidence": "Private master blueprint Section 14, GV.02; not yet executed",
+      "paths": [],
+      "next": "Reuse S04-01/S04-03; approve accessible shared component states and local asset requirements."
+    },
+    {
+      "id": "GV-03",
+      "title": "Flagship modular original artwork",
+      "status": "pending",
+      "requiresVerified": [
+        "GV-02"
+      ],
+      "evidence": "Private master blueprint Section 14, GV.03; not yet executed",
+      "paths": [],
+      "next": "Produce only missing modular assets after approval; record private asset IDs, rights, responsive variants and review."
+    },
+    {
+      "id": "GV-04",
+      "title": "Flagship visual-only integration",
+      "status": "pending",
+      "requiresVerified": [
+        "GV-03",
+        "S04-02"
+      ],
+      "evidence": "Private master blueprint Section 14, GV.04; not yet executed",
+      "paths": [],
+      "next": "Preserve existing simulation engine, controls and fallback; scoped diff and screenshots."
+    },
+    {
+      "id": "GV-05",
+      "title": "Flagship visual and regression acceptance",
+      "status": "pending",
+      "requiresVerified": [
+        "GV-04"
+      ],
+      "evidence": "Private master blueprint Section 14, GV.05; not yet executed",
+      "paths": [],
+      "next": "Verify result clarity, accessibility, responsive layouts, network and existing regression checks; founder signoff."
+    },
+    {
+      "id": "GV-06",
+      "title": "Apply accepted visual standard to remaining existing rooms",
+      "status": "pending",
+      "requiresVerified": [
+        "GV-05"
+      ],
+      "evidence": "Private master blueprint Section 14, GV.06; not yet executed",
+      "paths": [],
+      "next": "Repeat per-room audit, manifest and acceptance; no new engine or commercial scope."
     }
   ],
   "sourceReconciliation": {
     "date": "2026-12-17",
     "inspectedHead": "5268fbb9ebb5e6a7df01211d82783bcd218ab61c",
     "boundary": "Private founder source documents and artwork remain outside this public repository. This is a requirement-ID and evidence index only, not an approval, comprehensive copy, or new checklist.",
-    "sourcePrecedence": "Current AURUM master blueprint (through Section 12) governs private MVP scope with canonical branch evidence; older proposed production workbook releases and tracker are preserved as historical reference. Their ID namespaces must not be confused with current register IDs. No previous approval inferred from planning.",
+    "sourcePrecedence": "Current AURUM master blueprint (through Section 15) governs private MVP scope with canonical branch evidence; older proposed production workbook releases and tracker are preserved as historical reference. Their ID namespaces must not be confused with current register IDs. No previous approval inferred from planning.",
     "sourceInventory": [
       {
         "source": "Earlier production workbook",
@@ -415,7 +480,7 @@
       },
       {
         "source": "AURUM master blueprint (founder export and private current document)",
-        "role": "current product scope, historical evidence through Section 12"
+        "role": "current product scope and evidence through Section 15"
       },
       {
         "source": "Relevant prior-chat excerpts",
@@ -445,7 +510,22 @@
           "sha256": "8963527da71130e2296c94da6f1eff85b5a055059cfec89bb1599252d17a6f6d"
         }
       ],
-      "legacyRoomArt": "Three existing room image references and explicit one-time importer preserved (FOUND-04); binary source availability, rights and owner-local import not confirmed. No new salon/atelier production artwork found. Review existing private source before generation."
+      "legacyRoomArt": "Legacy room images and importer retained as historical reference only; not approved AURUM artwork. Owner-local import and rights remain unverified.",
+      "currentAurum": {
+        "date": "2026-12-18",
+        "source": "Private master blueprint Section 15",
+        "ids": [
+          "AU-B01",
+          "AU-B02",
+          "AU-W01",
+          "AU-W02",
+          "AU-W03",
+          "AU-W04",
+          "AU-W05",
+          "AU-C01"
+        ],
+        "status": "Eight generated review masters recorded with hashes in private blueprint; creative direction welcomed by founder; individual final approval, rights, exports, availability in current checkout and integration pending. Reuse masters; do not regenerate."
+      }
     },
     "masterBlueprintRequirements": {
       "G0.01": [
@@ -576,6 +656,24 @@
       ],
       "G5.06": [
         "FUT-05"
+      ],
+      "GV.01": [
+        "GV-01"
+      ],
+      "GV.02": [
+        "GV-02"
+      ],
+      "GV.03": [
+        "GV-03"
+      ],
+      "GV.04": [
+        "GV-04"
+      ],
+      "GV.05": [
+        "GV-05"
+      ],
+      "GV.06": [
+        "GV-06"
       ]
     },
     "legacyV2Groups": [
@@ -660,6 +758,6 @@
         ]
       }
     ],
-    "sourceEvidenceVersion": "No modification of private originals; current branch G0 evidence is newer than document Section 12. Links to private originals and commercially sensitive contents excluded."
+    "sourceEvidenceVersion": "Private blueprint Sections 13–15 now include historical development evidence, game visual acceptance and original artwork register. Private files and hashes remain outside public repository."
   }
 }
