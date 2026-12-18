@@ -11,7 +11,7 @@ From the repository root, use the `development/independent-foundation` branch an
 ```powershell
 git switch development/independent-foundation
 cd independent-web
-npm install
+npm ci
 npm run verify
 npm run provision -- localtester player
 npm run provision -- localoperator operator

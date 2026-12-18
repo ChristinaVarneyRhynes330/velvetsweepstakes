@@ -27,6 +27,7 @@ export function normalizePersonaDraft(input = {}) {
     if (typeof input[key] !== "string") throw new TypeError(key + " must be text");
     const text = input[key].normalize("NFC").trim();
     if (Array.from(text).length > max) throw new RangeError(key + " exceeds " + max + " characters");
+    // eslint-disable-next-line no-control-regex -- reject control characters in the fictional persona input.
     if (/[\u0000-\u001f\u007f-\u009f]/u.test(text)) throw new TypeError(key + " contains control characters");
     draft[key] = text;
   }

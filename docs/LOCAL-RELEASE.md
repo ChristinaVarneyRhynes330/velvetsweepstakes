@@ -3,7 +3,7 @@
 Scope: private adult, non-redeemable entertainment prototype, not a commercial sweepstakes service. No production or legal certification.
 
 ## Acceptance
-- Install standalone dependencies from independent-web. The lockfile from a successful installation should be reviewed and committed; thereafter use npm ci.
+- Install standalone dependencies from independent-web with `npm ci`; use the reviewed, committed standalone lockfile. See [consolidated baseline evidence](INDEPENDENT-BASELINE-2026-12-17.md) for the successful reproducibility, build, smoke and lint checks.
 - Run npm run verify. This runs domain tests, builds the frontend, and checks the actual static build and local authenticated service with disposable synthetic accounts. It is not a full graphical browser or penetration test.
 - Start the app, confirm login/logout and optional MFA, verify adult approval, player controls, wallet and support operations. Check the original art only after importing it locally. Check keyboard and reduced-motion behavior.
 - Preserve the old application and main branch until a separate cutover is explicitly authorized.

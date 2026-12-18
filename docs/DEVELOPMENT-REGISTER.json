@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "primaryBranch": "development/independent-foundation",
-  "reconciledThrough": "4d62717fbd6e9a554be00fec80ba5c836054833a",
+  "reconciledThrough": "c059dca6f284d6ceae535a46e79cad81c14744cb",
   "updated": "2026-12-17",
   "tasks": [
     {
@@ -58,14 +58,17 @@
     {
       "id": "G0-01",
       "title": "Current consolidated baseline domain tests and independent build/smoke/lint",
-      "status": "pending",
-      "evidence": "43/43 previously recorded at persona preview revision; full build, smoke, lint and reproducible lockfile not established at current head",
+      "status": "verified",
+      "evidence": "2026-12-17: pinned c059dca6f284d6ceae535a46e79cad81c14744cb plus scoped lint corrections and standalone lockfile in this verification commit. Node v24.24.0 / npm 11.21.3: 43/43 domain tests, offline npm ci, Vite 8.2.6 build (1,600 modules), compiled loopback smoke, npm run lint (--quiet, exit 0). Lock SHA-256 8dd3d7205a7eba7d36b287a70fff444ca9dbd7c321f6ce719908483366e75425. Historical CI run 50190281512 failed with unavailable logs; no CI pass claimed. See baseline evidence append.",
       "paths": [
         "docs/INDEPENDENT-BASELINE-2026-12-17.md",
         "docs/LOCAL-RELEASE.md",
-        "independent-web/package.json"
+        "independent-web/package.json",
+        "independent-web/package-lock.json",
+        "eslint.config.js",
+        ".github/workflows/independent-check.yml"
       ],
-      "next": "Run current Node tests, independent install/build/smoke, lint and review lockfile; record exact commit and results, no duplicate implementation."
+      "next": "Do not repeat completed setup or rewrite baseline. G0-02: full graphical browser, network and operations acceptance remains separate; verify current revision and preserve baseline checks for future changes."
     },
     {
       "id": "G0-02",

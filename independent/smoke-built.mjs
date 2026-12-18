@@ -1,7 +1,7 @@
 // Validate the actual compiled static bundle against the loopback service using
 // disposable synthetic credentials and in-memory databases. No user data or public hosting.
 import assert from "node:assert/strict";
-import {readFileSync,existsSync} from "node:fs";
+import {existsSync} from "node:fs";
 import {fileURLToPath} from "node:url";
 import {openAuth} from "./auth.mjs";
 import {openStore} from "./store.mjs";
