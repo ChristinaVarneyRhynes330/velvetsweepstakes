@@ -29,10 +29,10 @@ export default function SlotReels({ reels, spinning, lines, emerald = false }) {
           return (
             <div key={rowIndex} className="ev-reel-cell" data-symbol={symbol}
               data-winning={isWinner}
+              title={decorative ? undefined : display.label}
               role={decorative ? undefined : "img"}
               aria-label={decorative ? undefined : `Reel ${reelIndex + 1}, row ${rowIndex + 1}: ${display.label}${isWinner ? ", winning line" : ""}`}>
               <SlotSymbol key={symbol} symbol={symbol} emerald />
-              <span className="ev-symbol-name" aria-hidden="true">{display.label}</span>
             </div>
           );
         })}

@@ -1,6 +1,6 @@
-/* AURUM / Emerald Vault V02: original art, not a reinterpretation.
-   The cabinet's open aperture is calibrated to the 2048 x 1170 source.
-   Decorative art never supplies an outcome or functional label. */
+/* AURUM / Emerald Vault V03: the owner-selected G01-A10 treasury and
+   G01-A01 original ivory cabinet. Live tracks are calibrated to the source
+   face geometry; decoration never supplies an outcome or functional label. */
 .ah-shell-emerald{background:#e8d6c2;color:#332722}
 .ah-shell-emerald .ah-top{background:#211a1aee;border-bottom:1px solid #9c7856}
 .ah-shell-emerald .ah-top-inner{padding-block:10px}
@@ -10,23 +10,23 @@
 .ah-emerald-vault{
  --ev-ink:#392720;--ev-gold:#9a633e;--ev-paper:#f9ede0;
  isolation:isolate;position:relative;min-height:calc(100svh - 85px);
- background:#e4d0bc url('/room-art/emerald/treasury-v02.webp') center center/cover no-repeat;
- display:flex;flex-direction:column;align-items:center;padding:12px clamp(8px,2vw,24px) 18px;
+ background:#e4d0bc url('/room-art/emerald/treasury-v03.webp') center center/cover no-repeat;
+ display:flex;flex-direction:column;align-items:center;padding:8px clamp(8px,2vw,24px) 18px;
  color:var(--ev-ink);
 }
 .ev-room-heading{
- width:min(100%,1080px);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;
- padding:9px 15px;margin:0 auto 10px;
- background:linear-gradient(115deg,#fff8eddb,#fbe6cbb8);
+ width:min(100%,920px);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;
+ padding:5px 15px;margin:0 auto 8px;
+ background:linear-gradient(115deg,#fff8edd9,#fbe6cb82);
  border:1px solid #b99a79;box-shadow:inset 0 1px 0 #fff9,0 5px 16px #482b221c;
  border-radius:9px;backdrop-filter:blur(14px);text-align:center;
 }
-.ev-room-heading h1{font:400 clamp(25px,3.3vw,40px)/1.02 Georgia,serif;margin:0;color:#3b2923;letter-spacing:-.025em}
+.ev-room-heading h1{font:400 clamp(24px,3vw,34px)/1.02 Georgia,serif;margin:0;color:#3b2923;letter-spacing:-.025em}
 .ev-room-heading p{font-size:10px;margin:4px 0 0;font-weight:600;color:#533c31}
-.ev-back{font-size:12px;min-height:42px;justify-self:start;color:#513425;padding:5px 8px;border-radius:5px;white-space:nowrap}
+.ev-back{font-size:12px;min-height:36px;justify-self:start;color:#513425;padding:5px 8px;border-radius:5px;white-space:nowrap}
 .ev-game-layout{
- width:min(100%,960px);max-width:min(960px,max(530px,calc((100svh - 270px)*1.75)));
- margin:auto;min-width:0;
+ width:min(100%,1020px);max-width:min(1020px,max(530px,calc((100svh - 190px)*1.75)));
+ margin:0 auto;min-width:0;
 }
 .ah-emerald-vault .aurum-slot-console{
  border:0;background:none;box-shadow:none;padding:0;min-width:0;
@@ -36,61 +36,64 @@
  background:#634831;border-radius:8px;
  box-shadow:0 16px 42px #25181180,0 2px 7px #482b2099;
 }
+/* A fallback material remains underneath the full source art, never on top. */
+.ev-cabinet::before{
+ content:"";position:absolute;inset:20% 8% 18%;
+ background:repeating-linear-gradient(90deg,#d5a77d 0%,#f9eddf 1.5%,#fff8f3 4%,#f8e2d9 17%,#b47748 20%);
+ border:3px solid #bd8b62;border-radius:6px;z-index:0;
+}
 .ev-cabinet-art{
- position:absolute;inset:0;background:url('/room-art/emerald/cabinet-v02.webp') center/100% 100% no-repeat;
- z-index:3;pointer-events:none;border-radius:inherit;
+ position:absolute;inset:0;background:url('/room-art/emerald/cabinet-v03.webp') center/100% 100% no-repeat;
+ z-index:1;pointer-events:none;border-radius:inherit;
 }
-/* 118,184 .. 1938,1006 in the source: exact independently rendered 5-column opening. */
-.ev-reels{
- position:absolute;left:5.76172%;top:15.72650%;width:88.86719%;height:70.25641%;
- display:grid;grid-template-columns:repeat(5,minmax(0,1fr));overflow:hidden;
- background:#251b15;box-shadow:inset 0 0 14px #251b15;z-index:2;
-}
+/* Full original face contours, recess and metal dividers are part of the
+   source art. Each live column has its own calibrated face coordinates. */
+.ev-reels{position:absolute;inset:0;z-index:2;pointer-events:none}
 .ev-reel-column{
- position:relative;overflow:hidden;min-width:0;
- background:linear-gradient(90deg,#63442dbb 0%,transparent 14%,transparent 87%,#4d3522bb 100%),
- linear-gradient(180deg,#7e4e31 0%,#fff5e3 22%,#dbb799 55%,#f7d9b9 79%,#825239 100%);
- background-image:url('/room-art/emerald/roller-v02.webp'),linear-gradient(90deg,#63442dbb 0%,transparent 14%,transparent 87%,#4d3522bb 100%),linear-gradient(180deg,#7e4e31 0%,#fff5e3 22%,#dbb799 55%,#f7d9b9 79%,#825239 100%);
- background-size:100% 100%;background-position:center;
+ position:absolute;top:22.6%;height:57.5%;width:14.65%;overflow:hidden;min-width:0;
 }
+.ev-reel-column:nth-child(1){left:8.40%;width:15.1%}
+.ev-reel-column:nth-child(2){left:25.65%}
+.ev-reel-column:nth-child(3){left:42.70%}
+.ev-reel-column:nth-child(4){left:59.75%}
+.ev-reel-column:nth-child(5){left:76.70%;width:15.1%}
 .ev-reel-track{position:absolute;inset:0}
 .ev-reel-set{display:grid;grid-template-rows:repeat(3,minmax(0,1fr));height:100%}
 .ev-reel-cell{
  min-height:0;position:relative;display:flex;align-items:center;justify-content:center;flex-direction:column;
- padding:2px 6%;isolation:isolate;
+ padding:0;isolation:isolate;pointer-events:auto;
 }
 .ev-reel-cell[data-winning=true]{
  outline:2px solid #126449;outline-offset:-3px;
  background:#b4edcf52;border-radius:4px;box-shadow:inset 0 0 0 1px #fff8;z-index:1;
 }
 .ev-symbol{display:grid;place-items:center;position:relative;min-width:0}
-.ev-reel-cell>.ev-symbol{height:calc(100% - 13px);width:95%;max-width:115px}
+.ev-reel-cell>.ev-symbol{height:100%;width:100%}
+.ev-reel-cell .ev-symbol-image{filter:drop-shadow(0 3px 2px #432a2238)}
+.ev-reel-cell:first-child .ev-symbol-image,.ev-reel-cell:last-child .ev-symbol-image{transform:scaleY(.89)}
 .ev-symbol-image{width:100%;height:100%;object-fit:contain;position:absolute;inset:0;visibility:hidden;pointer-events:none}
 .ev-symbol-image.is-loaded{visibility:visible}
 .ev-symbol-fallback{color:#513426;font:700 clamp(20px,5vw,54px)/1 Georgia,serif;text-shadow:1px 1px #fff3}
-.ev-symbol-name{
- font:600 clamp(7px,.86vw,11px)/1 ui-sans-serif,system-ui,sans-serif;
- color:#38241a;text-shadow:0 1px 2px #fff9;letter-spacing:.035em;
- padding:1px 3px;background:#fff3dfc9;border-radius:3px;white-space:nowrap;
-}
 .ev-reels[data-spinning=true] .ev-reel-track{animation:ev-roll .26s linear infinite}
 .ev-reels[data-spinning=true] .ev-reel-column:nth-child(even) .ev-reel-track{animation-duration:.31s}
 @keyframes ev-roll{from{transform:translateY(0)}to{transform:translateY(-100%)}}
+/* Original marble/filigree bottom rail from G01-A08, with live controls
+   placed on either side of the source central jewel. */
 .ev-controls{
- display:flex;align-items:center;gap:12px;justify-content:space-between;margin:12px 0 0;
- padding:9px 11px;background:linear-gradient(115deg,#fff9efed,#f2dfc8df);
- border:1px solid #bd9570;border-radius:9px;
- box-shadow:inset 0 1px #fff,0 8px 23px #3d231d43;
- backdrop-filter:blur(18px);
+ display:flex;align-items:center;justify-content:space-between;gap:clamp(12px,7vw,116px);
+ margin:-1px 0 0;padding:6px clamp(8px,1.5vw,18px);
+ background:#684734 url('/room-art/emerald/control-rail-v03.webp') center/100% 100% no-repeat;
+ border:1px solid #bd9570;border-radius:0 0 7px 7px;
+ box-shadow:inset 0 1px #fff8,0 8px 23px #3d231d43;
 }
-.ev-stakes{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0}
-.ev-stake-label{font-size:10px;color:#51372b;font-weight:650;margin-right:3px}
+.ev-stakes{display:flex;align-items:center;gap:4px;flex-wrap:wrap;min-width:0}
+.ev-stake-label{font-size:10px;color:#fff9ee;font-weight:650;margin-right:3px;text-shadow:0 1px 3px #20130b;background:#39241edb;border-radius:3px;padding:3px 5px}
 .ah-emerald-vault .aurum-slot-stake,.ah-emerald-vault .aurum-slot-spin{
  background:#ebd6bc url('/room-art/emerald/control-v02.webp') center/100% 100% no-repeat;
  border:1px solid #b28a60;border-radius:5px;
  color:#3b2517;text-shadow:0 1px #fff8;font-size:11px;font-weight:700;
  letter-spacing:.025em;box-shadow:0 2px 6px #40291c26;
- min-height:44px;min-width:48px;padding:7px 10px;
+ min-height:44px;min-width:44px;padding:6px 7px;
 }
 .ah-emerald-vault .aurum-slot-stake[aria-pressed=true]{
  outline:2px solid #195f4a;outline-offset:-3px;color:#0b422e;box-shadow:0 2px 6px #40291c26;
@@ -126,9 +129,8 @@
  .ev-room-heading{grid-template-columns:1fr;gap:3px;margin-bottom:10px;padding:5px 10px}
  .ev-back{min-height:34px;padding:4px 6px}
  .ev-game-layout{width:100%;max-width:100%;margin:5px auto auto}
- .ev-reel-cell{padding:1px 3%}
- .ev-symbol-name{font-size:7px;letter-spacing:0}
- .ev-controls{flex-direction:column;align-items:stretch;gap:8px;padding:8px}
+ .ev-reel-cell{padding:0}
+ .ev-controls{flex-direction:column;align-items:stretch;gap:8px;padding:8px;background-size:auto 100%;background-position:center}
  .ev-stakes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
  .ev-stake-label{grid-column:1/-1}
  .ah-emerald-vault .aurum-slot-stake{min-width:0;padding:6px 2px;font-size:10px}

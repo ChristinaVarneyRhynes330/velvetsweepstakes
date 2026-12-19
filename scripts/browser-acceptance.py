@@ -95,12 +95,15 @@ try:
    for n in ['Emerald Vault','Champagne Blackjack','Rouge Roulette','Sapphire Reef']:
     nav(p,n);expect(p.get_by_role('heading',name=n,exact=True)).to_be_visible();page_check(p,'desktop-'+n.lower().replace(' ','-'),True)
   step('approved room UI and desktop bounds',room_views)
-  emerald_assets=['treasury-v02','cabinet-v02','roller-v02','control-v02']+['symbol-'+v+'-v02' for v in ['wild','crown','seven','diamond','club','heart','spade']]
+  emerald_assets=['treasury-v03','cabinet-v03','control-rail-v03','control-v02']+['symbol-'+v+'-v02' for v in ['wild','crown','seven','diamond','club','heart','spade']]
   def emerald_artwork():
    nav(p,'Emerald Vault')
    expect(p.locator('.ev-reel-column')).to_have_count(5)
    expect(p.locator('.ev-reel-cell')).to_have_count(15)
    expect(p.locator('.ev-reel-cell[aria-label]')).to_have_count(15)
+   expect(p.locator('.ev-symbol-name')).to_have_count(0)
+   require('cabinet-v03.webp' in p.locator('.ev-cabinet-art').evaluate('el=>getComputedStyle(el).backgroundImage'),'Wrong cabinet source')
+   require('treasury-v03.webp' in p.locator('.ah-emerald-vault').evaluate('el=>getComputedStyle(el).backgroundImage'),'Wrong treasury source')
    spin=p.get_by_role('button',name=re.compile('Spin ·'))
    bounds=spin.bounding_box()
    require(bounds is not None and bounds['y']+bounds['height']<=p.viewport_size['height'],'Desktop spin control below first screen')
@@ -112,9 +115,9 @@ try:
     for asset in emerald_assets:
      require(p.request.get(base+'/room-art/emerald/'+asset+'.webp').status==200,'Missing private asset: '+asset)
     expect(p.locator('.ev-symbol-image.is-loaded')).to_have_count(15)
-   p.screenshot(path=str(out/'desktop-emerald-v02.png'),full_page=False,animations='disabled')
+   p.screenshot(path=str(out/'desktop-emerald-v03.png'),full_page=False,animations='disabled')
    return {'required_art':args.require_emerald_art,'visible_cells':15}
-  step('Emerald V02 cabinet, controls, paytable and optional private artwork',emerald_artwork)
+  step('Emerald V03 cabinet, controls, paytable and optional private artwork',emerald_artwork)
   def games():
    nav(p,'Emerald Vault');spin=p.get_by_role('button',name=re.compile('Spin ·'));expect(spin).to_be_enabled()
    with p.expect_response(lambda r:'/api/games/slots' in r.url or '/api/slots' in r.url) as response:spin.click()
